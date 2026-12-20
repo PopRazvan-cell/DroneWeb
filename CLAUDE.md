@@ -10,3 +10,5 @@ Aplicația web (React + TS + MapLibre) pentru AgriDrone CV: hărți, dashboard-u
 Faza curentă: dezvoltare cu MSW (`VITE_USE_MOCKS=true`), apoi contra `agridrone-api` local pe :8000.
 
 Comenzi: `npm run dev` · `npm run lint && npm test` · `npm run e2e`
+
+Git: după fiecare prompt (după ce verificările trec), dă commit și push direct pe `main`; fără branch-uri per pas.
