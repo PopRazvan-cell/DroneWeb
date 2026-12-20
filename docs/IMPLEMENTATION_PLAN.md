@@ -75,13 +75,13 @@ W0 ─► W1 ─► W2 ─► W3 ─► W4 ─► W5 ─► W6 ─► W7 ─► 
 **Deliverables**
 - Vite + React 18 + TS (strict), ESLint + Prettier, Vitest + Testing Library, Playwright, `.env.example`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, `e2e`, `api:sync`, `api:types`, `api:check`, `gate:w0`.
-- `Dockerfile` (build → `nginx:alpine`, SPA fallback); CI publishes `ghcr.io/<org>/agridrone-web:<tag>` (linux/amd64) on tags.
+- `Dockerfile` (build → `nginx:alpine`, SPA fallback) și `docker-compose.yml` care publică web-ul pe host portul `7110` (`7110:8080`); alte servicii locale folosesc porturi de la `7111` în sus. CI publishes `ghcr.io/<org>/agridrone-web:<tag>` (linux/amd64) on tags.
 - UI library chosen (Tailwind, Mantine or shadcn) and recorded in the contracts; it does not change afterwards.
 
 **Definition of Done**
 - [ ] Global DoD.
 - [ ] `npm run api:sync` copies `openapi.json` from `../agridrone-api` and from tag `v0.0.1`.
-- [ ] Image `v0.0.1` published; `docker run` serves the app, and deep links (e.g. `/parcels/123`) don't 404.
+- [ ] Image `v0.0.1` published; `docker compose up -d --build` serves the app on host port `7110`, and deep links (e.g. `/parcels/123`) don't 404; any auxiliary service uses host ports `7111+`.
 
 **Gate tests — `npm run gate:w0`**
 
@@ -91,7 +91,8 @@ W0 ─► W1 ─► W2 ─► W3 ─► W4 ─► W5 ─► W6 ─► W7 ─► 
 | `scripts/api-check.test.ts` | Fails when `schema.d.ts` is stale or `api-version.txt` is missing |
 | `npm run build` | Production build succeeds; main bundle < 500 kB gzip (excluding MapLibre/ECharts chunks) |
 | `e2e/smoke.spec.ts` (against `vite preview`) | Home page loads, no console errors |
-| `ci/docker-smoke.sh` | Container serves `/` and `/parcels/x` with 200 |
+| `ci/docker-smoke.sh` | Container serves `/` and `/parcels/x` with 200 on host port `7110` |
+| `docker-compose.yml` | Web published on host `7110:8080`; any other service uses host ports from `7111` upwards |
 
 ---
 

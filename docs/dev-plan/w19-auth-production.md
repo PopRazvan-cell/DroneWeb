@@ -22,7 +22,7 @@ Numele exacte vin cu H6. Forma așteptată: `POST /auth/login`, `POST /auth/logo
 3. **Logout** din header.
 4. **Build de producție:**
    - `VITE_API_URL` gol (apeluri relative `/api`), fără `VITE_DEV_TOKEN`, fără MSW;
-   - tag `v1.0.0` → imaginea publicată → deploy pe staging prin `deploy/` din `agridrone-api`.
+   - tag `v1.0.0` → imaginea publicată → deploy pe staging prin `deploy/` din `agridrone-api`; serviciul web este expus pe host portul `7110` (`7110:8080`), cu porturile auxiliare de la `7111` în sus.
 
 ## Criterii de acceptanță
 

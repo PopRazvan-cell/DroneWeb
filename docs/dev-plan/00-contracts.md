@@ -25,6 +25,7 @@
 agridrone-web/
 ├── CLAUDE.md
 ├── package.json  vite.config.ts  tsconfig.json  .env.example
+├── Dockerfile  docker-compose.yml   # web pe host:7110 → container:8080; restul serviciilor de la 7111+
 ├── api-version.txt               # tag-ul agridrone-api cu care e compatibil (ex. v0.3.0)
 ├── src/
 │   ├── api/openapi.json          # copie din agridrone-api, actualizată cu `npm run api:sync`
@@ -69,7 +70,7 @@ agridrone-web/
 
 **În producție:** `VITE_API_URL` e gol, iar web-ul apelează `/api/...` relativ (același domeniu, în spatele Caddy). Așa aceeași imagine merge pe orice server. `VITE_DEV_TOKEN` nu există în build-ul de producție; autentificarea reală vine din API.
 
-**Deploy:** imaginea `agridrone-web` (nginx cu fișiere statice), pornită de `docker compose` pe server. Detalii în `agridrone-api/docs/dev-plan/16-deploy.md`.
+**Deploy:** imaginea `agridrone-web` (nginx cu fișiere statice), pornită de `docker compose` pe server. Repo-ul trebuie să conțină un `docker-compose.yml` care publică serviciul `web` pe portul de host **`7110`** (`7110:8080`); orice alte servicii locale din compose folosesc porturi de host de la **`7111` în sus**. În producție, Caddy face proxy către `127.0.0.1:7110`. Detalii în `agridrone-api/docs/dev-plan/16-deploy.md`.
 
 ## 5. Reguli pentru codul scris de asistenți AI
 
