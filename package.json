@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "npm run build && playwright test"
+    "e2e": "npm run build && playwright test",
+    "gate:w0": "npm run lint && npm run typecheck && npm test && npm run build && node scripts/check-bundle-size.mjs && playwright test && bash ci/docker-smoke.sh"
   },
   "dependencies": {
     "react": "^18.3.1",

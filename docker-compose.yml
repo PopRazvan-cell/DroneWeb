@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agridrone-web:local
+    ports:
+      # Host 7110 → container 8080. Orice serviciu auxiliar adăugat aici folosește
+      # porturi de host de la 7111 în sus.
+      - '7110:8080'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
