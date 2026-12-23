@@ -20,19 +20,36 @@ Aplicația pornește implicit pe `http://localhost:5173`.
 
 ## Scripturi
 
-| Script              | Ce face                                                         |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run dev`       | Pornește serverul de dezvoltare Vite pe `:5173`                 |
-| `npm run build`     | Verifică tipurile și construiește build-ul de producție         |
-| `npm run preview`   | Servește local build-ul din `dist/`                             |
-| `npm run lint`      | Rulează ESLint                                                  |
-| `npm run format`    | Formatează codul cu Prettier                                    |
-| `npm run typecheck` | Verifică tipurile (`tsc --noEmit`)                              |
-| `npm test`          | Rulează testele Vitest + Testing Library                        |
-| `npm run e2e`       | Construiește aplicația și rulează testele Playwright (Chromium) |
-| `npm run gate:w0`   | Rulează toate verificările fazei W0 (inclusiv Docker smoke)     |
+| Script              | Ce face                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `npm run dev`       | Pornește serverul de dezvoltare Vite pe `:5173`                      |
+| `npm run build`     | Verifică tipurile și construiește build-ul de producție              |
+| `npm run preview`   | Servește local build-ul din `dist/`                                  |
+| `npm run lint`      | Rulează ESLint                                                       |
+| `npm run format`    | Formatează codul cu Prettier                                         |
+| `npm run typecheck` | Verifică tipurile (`tsc --noEmit`)                                   |
+| `npm test`          | Rulează testele Vitest + Testing Library                             |
+| `npm run e2e`       | Construiește aplicația și rulează testele Playwright (Chromium)      |
+| `npm run api:sync`  | Copiază `openapi.json` (local sau `API_REF`) și regenerează tipurile |
+| `npm run api:types` | Generează `src/api/schema.d.ts` din `src/api/openapi.json`           |
+| `npm run api:check` | Verifică schema generată și `api-version.txt` (rulează în CI)        |
+| `npm run gate:w0`   | Rulează toate verificările fazei W0 (inclusiv Docker smoke)          |
 
 Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install chromium`.
+
+## Contractul API și clientul HTTP
+
+- `src/api/openapi.json` este copia contractului din repo-ul API; `src/api/schema.d.ts` este generat
+  din el cu `openapi-typescript` și nu se editează de mână.
+- `npm run api:sync` fără argumente copiază `openapi.json` din repo-ul API local
+  (`../agridrone-api/openapi/openapi.json`, sau `../DroneAPI/...`, sau `API_DIR`). Cu
+  `API_REF=vX.Y.Z` descarcă fișierul de la tag-ul respectiv (bază configurabilă cu
+  `API_REPO_RAW_BASE`) și scrie tag-ul în `api-version.txt`. La final regenerează `schema.d.ts`.
+- `src/api/client.ts` folosește `openapi-fetch` cu `VITE_API_URL` ca `baseUrl` (gol în producție →
+  cereri relative), adaugă `Authorization: Bearer <VITE_DEV_TOKEN>` doar în dezvoltare și transformă
+  răspunsurile `problem+json` în `ApiError { status, title, detail, type }`, respectiv erorile de
+  rețea în `NetworkError`. Componentele nu apelează direct clientul, ci prin hook-uri TanStack Query
+  (cheile sunt în `src/api/queryKeys.ts`; primul hook este `useClasses()`).
 
 ## Docker și deploy local
 
@@ -54,8 +71,8 @@ docker compose up -d --build
 ## CI/CD
 
 - `.github/workflows/ci.yml` (pe PR și push pe `main`): `npm ci` cu cache, `lint`, `typecheck`,
-  `test`, `build`, verificarea bundle-ului (< 500 kB gzip), Playwright pe build (cu raportul urcat
-  ca artifact la eșec), smoke test Docker și `gitleaks`.
+  `api:check`, `test`, `build`, verificarea bundle-ului (< 500 kB gzip), Playwright pe build (cu
+  raportul urcat ca artifact la eșec), smoke test Docker și `gitleaks`.
 - `.github/workflows/release.yml` (pe tag `vX.Y.Z`): construiește imaginea `linux/amd64` și o
   publică în GHCR ca `ghcr.io/poprazvan-cell/agridrone-web:vX.Y.Z`.
 - `.github/workflows/deploy.yml`: rulează `deploy.sh` pe server după push-urile pe `main`.
@@ -74,7 +91,7 @@ Vezi [`.env.example`](.env.example):
 
 ```
 src/
-├── api/        # contractul OpenAPI, schema generată, clientul HTTP
+├── api/        # openapi.json, schema.d.ts generat, client.ts, queryKeys.ts
 ├── mocks/      # handlere MSW + fixtures
 ├── features/   # câte un folder pe ecran (farm-map/, parcel-detail/, ...)
 ├── components/ # componente comune
