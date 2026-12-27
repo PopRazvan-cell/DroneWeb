@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:mock": "tsc --noEmit && vite build --mode mock",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -15,7 +16,8 @@
     "api:sync": "tsx scripts/api-sync.ts",
     "api:types": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
     "api:check": "tsx scripts/api-check.ts",
-    "gate:w0": "npm run lint && npm run typecheck && npm run api:check && npm test && npm run build && node scripts/check-bundle-size.mjs && playwright test && bash ci/docker-smoke.sh"
+    "check:prod-bundle": "node scripts/check-prod-bundle.mjs",
+    "gate:w0": "npm run lint && npm run typecheck && npm run api:check && npm test && npm run build && node scripts/check-bundle-size.mjs && node scripts/check-prod-bundle.mjs && playwright test && bash ci/docker-smoke.sh"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
@@ -33,12 +35,15 @@
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "msw": "^3.0.13",
     "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",

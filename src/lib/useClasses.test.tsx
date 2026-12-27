@@ -78,10 +78,12 @@ describe('useClasses', () => {
   it('nu are culori sau tabele de clase scrise de mână în codul din src/', () => {
     const srcDir = path.resolve(process.cwd(), 'src');
     const offenders = collectFiles(srcDir)
-      .filter((file) => /\.(ts|tsx)$/.test(file))
+      .filter((file) => /\.(ts|tsx|json)$/.test(file))
       .filter((file) => !/\.test\.(ts|tsx)$/.test(file))
       .filter((file) => !file.includes(`${path.sep}test${path.sep}`))
       .filter((file) => !file.endsWith(`${path.sep}api${path.sep}schema.d.ts`))
+      // Contractele permit tabela de clase doar în fixture-ul MSW.
+      .filter((file) => !file.includes(`${path.sep}mocks${path.sep}fixtures${path.sep}`))
       .filter((file) => {
         const content = readFileSync(file, 'utf8').toLowerCase();
         return CONTRACT_CLASS_COLORS.some((color) => content.includes(color.toLowerCase()));

@@ -1,7 +1,7 @@
 # Starea implementării
 
-**Ultima actualizare:** 2026-12-23
-**Pas curent:** **W04 — Mock-uri MSW** (următorul)
+**Ultima actualizare:** 2026-12-27
+**Pas curent:** **W05 — Layout, navigare și componente de bază** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -27,8 +27,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W01 | [Scheletul repo-ului](w01-repo-skeleton.md)                     | ✅ Completat |
 | W02 | [CI și imaginea Docker](w02-ci-docker.md)                       | ✅ Completat |
 | W03 | [Contractul API și clientul HTTP](w03-api-client.md)            | ✅ Completat |
-| W04 | [Mock-uri MSW](w04-msw-mocks.md)                                | ⏳ Următorul |
-| W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ☐            |
+| W04 | [Mock-uri MSW](w04-msw-mocks.md)                                | ✅ Completat |
+| W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ⏳ Următorul |
 | W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ☐            |
 | W07 | [Harta fermei](w07-farm-map.md)                                 | ☐            |
 | W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ☐            |
@@ -104,7 +104,34 @@ commit + push, apoi actualizarea acestui fișier.
   `make up` în repo-ul API nu a putut fi rulat local (lipsă Docker), deci `useClasses()` împotriva
   API-ului real rămâne de verificat pe hostul cu Docker; forma răspunsului vine din `schema.d.ts`
   generat din `openapi.json`-ul API-ului.
+- **W04:** dependențe dev noi: `msw@^3.0.13`, `ajv@^8.21.0`, `ajv-formats@^3.0.1`; `resolveJsonModule`
+  activat în `tsconfig.json`. MSW pornește numai la `VITE_USE_MOCKS=true`: în browser prin import
+  dinamic în `src/main.tsx` + `src/mocks/browser.ts` (worker-ul `mockServiceWorker.js` este servit
+  de pluginul `msw/vite`, activ doar cu mock-uri; în modul fără mock-uri, `main.tsx` dezînregistrează
+  explicit un worker rămas), iar în Vitest prin `src/test/setup.ts` + `src/mocks/server.ts`.
+  `.env.production` fixează `VITE_USE_MOCKS=false` și `VITE_API_URL=` (chiar dacă `.env` local are
+  mock-urile pornite), iar `.env.mock` + `npm run build:mock` produc un build cu MSW.
+  `scripts/check-prod-bundle.mjs` verifică în CI și `gate:w0` că build-ul de producție nu conține
+  `msw` (nici fișierul worker, nici codul bibliotecii). Handlere tipate din `schema.d.ts` în
+  `src/mocks/handlers/`: `meta` (classes, healthz), `farms`, `parcels` (inclusiv crops), `flights`
+  (inclusiv capture-summary); toate folosesc căi care există în `openapi.json`, cu wildcard de host
+  `*/api/v1/...` ca să meargă și cu `VITE_API_URL` către alt origin. `missions` și tile-urile nu au
+  fost adăugate pentru că endpoint-urile lor nu există încă în `openapi.json` (nu se inventează
+  endpoint-uri; se adaugă când apar în contract sau cu `// TODO api-request #<n>`).
+  Fixtures JSON în `src/mocks/fixtures/` (o fermă, 3 parcele, 3 zboruri, culturi, clase, health,
+  capture summary) sunt validate în `src/mocks/fixtures.test.ts` contra schemelor de răspuns din
+  OpenAPI cu Ajv (JSON Schema 2020-12 + `ajv-formats`). Scenariile `?mock=empty`, `?mock=error`,
+  `?mock=slow` sunt implementate în `src/mocks/scenario.ts` și aplicate tuturor handlerelor
+  (`respondWithScenario`). În `useClasses.test.tsx`, testul de culori hardcodate scanează acum și
+  JSON-urile, cu excepția explicită a `src/mocks/fixtures/` (permisă de contracte).
+- **Verificări W04:** `npm run lint`, `npm run typecheck`, `npm run api:check`, `npm test`
+  (42 teste în 9 fișiere) și `npm test` cu `VITE_USE_MOCKS=true` trec; `npm run build` +
+  `check-bundle-size` (~54 kB gzip) + `check-prod-bundle` trec; `npm run build:mock` produce
+  `mockServiceWorker.js` + chunk-ul MSW (~160 kB gzip) și este respins corect de
+  `check-prod-bundle`. Build-ul mock a fost verificat manual în Chromium: `/api/v1/meta/classes` →
+  200 cu 9 clase, `/api/v1/farms` → 200 cu 1 fermă, `?mock=error` → 500 `problem+json`,
+  `?mock=empty` → listă goală. Scenariul `slow` este verificat în teste cu întârziere redusă.
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
-- **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W04 așteaptă
-  H0 (`v0.0.1`) pentru mock-uri; până atunci nu se inventează endpoint-uri.
+- **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește
+  mock-urile din W04; endpoint-urile lipsă din `openapi.json` rămân neinventate.

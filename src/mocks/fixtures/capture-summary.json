@@ -1,0 +1,21 @@
+{
+  "media_count": 148,
+  "photo_count": 148,
+  "video_count": 0,
+  "rejected_count": 2,
+  "rejected_reasons": [
+    {
+      "reason": "blur",
+      "count": 2
+    }
+  ],
+  "capture_start": "2026-05-18T09:00:00Z",
+  "capture_end": "2026-05-18T09:12:00Z",
+  "avg_altitude_m": 80,
+  "coverage_pct": 92.5,
+  "gps_count": 146,
+  "without_gps_count": 2,
+  "warning_counts": {
+    "low_gps_accuracy": 1
+  }
+}

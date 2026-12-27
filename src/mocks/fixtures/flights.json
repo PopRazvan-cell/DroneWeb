@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "33333333-3333-4333-8333-333333333331",
+      "parcel_id": "22222222-2222-4222-8222-222222222221",
+      "flown_at": "2026-05-10T08:00:00Z",
+      "type": "reference_dry",
+      "altitude_m": 80,
+      "status": "succeeded",
+      "notes": "Zbor de referință pe timp uscat.",
+      "created_at": "2026-05-10T11:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333332",
+      "parcel_id": "22222222-2222-4222-8222-222222222221",
+      "flown_at": "2026-05-18T09:00:00Z",
+      "type": "post_rain",
+      "altitude_m": 80,
+      "status": "succeeded",
+      "notes": "Zbor la 24 h după ploaie.",
+      "created_at": "2026-05-18T12:00:00Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "parcel_id": "22222222-2222-4222-8222-222222222221",
+      "flown_at": "2026-05-23T09:00:00Z",
+      "type": "post_rain",
+      "altitude_m": 80,
+      "status": "succeeded",
+      "notes": "Zbor la 72 h după ploaie.",
+      "created_at": "2026-05-23T12:00:00Z"
+    }
+  ],
+  "total": 3
+}

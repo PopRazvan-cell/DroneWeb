@@ -1,0 +1,32 @@
+[
+  {
+    "id": "44444444-4444-4444-8444-444444444441",
+    "parcel_id": "22222222-2222-4222-8222-222222222221",
+    "season": 2026,
+    "crop": "sunflower",
+    "sowing_date": "2026-04-15",
+    "target_density_per_ha": 55000,
+    "row_spacing_m": 0.7,
+    "created_at": "2026-04-01T09:00:00Z"
+  },
+  {
+    "id": "44444444-4444-4444-8444-444444444442",
+    "parcel_id": "22222222-2222-4222-8222-222222222222",
+    "season": 2026,
+    "crop": "corn",
+    "sowing_date": "2026-04-20",
+    "target_density_per_ha": 75000,
+    "row_spacing_m": 0.7,
+    "created_at": "2026-04-01T09:05:00Z"
+  },
+  {
+    "id": "44444444-4444-4444-8444-444444444443",
+    "parcel_id": "22222222-2222-4222-8222-222222222223",
+    "season": 2026,
+    "crop": "wheat",
+    "sowing_date": "2026-03-20",
+    "target_density_per_ha": 4500000,
+    "row_spacing_m": null,
+    "created_at": "2026-04-01T09:10:00Z"
+  }
+]

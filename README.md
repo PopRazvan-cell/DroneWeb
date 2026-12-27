@@ -20,20 +20,22 @@ Aplicația pornește implicit pe `http://localhost:5173`.
 
 ## Scripturi
 
-| Script              | Ce face                                                              |
-| ------------------- | -------------------------------------------------------------------- |
-| `npm run dev`       | Pornește serverul de dezvoltare Vite pe `:5173`                      |
-| `npm run build`     | Verifică tipurile și construiește build-ul de producție              |
-| `npm run preview`   | Servește local build-ul din `dist/`                                  |
-| `npm run lint`      | Rulează ESLint                                                       |
-| `npm run format`    | Formatează codul cu Prettier                                         |
-| `npm run typecheck` | Verifică tipurile (`tsc --noEmit`)                                   |
-| `npm test`          | Rulează testele Vitest + Testing Library                             |
-| `npm run e2e`       | Construiește aplicația și rulează testele Playwright (Chromium)      |
-| `npm run api:sync`  | Copiază `openapi.json` (local sau `API_REF`) și regenerează tipurile |
-| `npm run api:types` | Generează `src/api/schema.d.ts` din `src/api/openapi.json`           |
-| `npm run api:check` | Verifică schema generată și `api-version.txt` (rulează în CI)        |
-| `npm run gate:w0`   | Rulează toate verificările fazei W0 (inclusiv Docker smoke)          |
+| Script                      | Ce face                                                              |
+| --------------------------- | -------------------------------------------------------------------- |
+| `npm run dev`               | Pornește serverul de dezvoltare Vite pe `:5173`                      |
+| `npm run build`             | Verifică tipurile și construiește build-ul de producție              |
+| `npm run build:mock`        | Construiește un build cu MSW activ (mod `mock`, fără backend)        |
+| `npm run preview`           | Servește local build-ul din `dist/`                                  |
+| `npm run lint`              | Rulează ESLint                                                       |
+| `npm run format`            | Formatează codul cu Prettier                                         |
+| `npm run typecheck`         | Verifică tipurile (`tsc --noEmit`)                                   |
+| `npm test`                  | Rulează testele Vitest + Testing Library                             |
+| `npm run e2e`               | Construiește aplicația și rulează testele Playwright (Chromium)      |
+| `npm run api:sync`          | Copiază `openapi.json` (local sau `API_REF`) și regenerează tipurile |
+| `npm run api:types`         | Generează `src/api/schema.d.ts` din `src/api/openapi.json`           |
+| `npm run api:check`         | Verifică schema generată și `api-version.txt` (rulează în CI)        |
+| `npm run check:prod-bundle` | Verifică că build-ul de producție nu conține MSW                     |
+| `npm run gate:w0`           | Rulează toate verificările fazei W0 (inclusiv Docker smoke)          |
 
 Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install chromium`.
 
@@ -77,6 +79,28 @@ docker compose up -d --build
   publică în GHCR ca `ghcr.io/poprazvan-cell/agridrone-web:vX.Y.Z`.
 - `.github/workflows/deploy.yml`: rulează `deploy.sh` pe server după push-urile pe `main`.
 
+## Mock-uri MSW
+
+- MSW pornește **numai când `VITE_USE_MOCKS=true`**:
+  - în browser: `src/main.tsx` importă dinamic `src/mocks/browser.ts` și pornește worker-ul
+    (`mockServiceWorker.js` este servit de pluginul `msw/vite` doar când mock-urile sunt active);
+  - în Vitest: `src/test/setup.ts` pornește `src/mocks/server.ts`.
+- În producție (`npm run build`), `.env.production` fixează `VITE_USE_MOCKS=false` și
+  `VITE_API_URL=`, deci codul MSW și worker-ul sunt eliminate din `dist/` (verificat de
+  `npm run check:prod-bundle`). Când `VITE_USE_MOCKS=false`, `main.tsx` dezînregistrează explicit
+  un eventual worker `mockServiceWorker.js` rămas din dezvoltare.
+- `npm run build:mock` folosește `.env.mock` și produce un build cu MSW activ (util pentru demo/e2e
+  fără backend): `npm run build:mock && npm run preview`.
+- **Scenarii** în URL-ul paginii: `?mock=empty` (liste goale / 404 pe detalii), `?mock=error`
+  (răspunsuri `500 problem+json`) și `?mock=slow` (întârziere de ~1,2 s, pentru stările de loading).
+- **Handlere tipate** din `src/api/schema.d.ts` în `src/mocks/handlers/` (`meta`, `farms`,
+  `parcels`, `flights`); fiecare cale există în `src/api/openapi.json` (test în
+  `src/mocks/handlers.test.ts`). Endpoint-urile `missions` și tile-urile nu sunt încă în
+  `openapi.json`, deci nu au handlere.
+- **Fixtures** în `src/mocks/fixtures/` (JSON: 1 fermă, 3 parcele, 3 zboruri, culturi, clase,
+  health, capture summary) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
+  `src/mocks/fixtures.test.ts`.
+
 ## Variabile de mediu
 
 Vezi [`.env.example`](.env.example):
@@ -86,6 +110,9 @@ Vezi [`.env.example`](.env.example):
 | `VITE_API_URL`   | `http://localhost:8000` | URL-ul API-ului (gol în producție → `/api`) |
 | `VITE_USE_MOCKS` | `true`                  | `true` = MSW, `false` = API real            |
 | `VITE_DEV_TOKEN` | `dev-token`             | Token-ul de dezvoltare (`Authorization`)    |
+
+În plus, proiectul are `.env.production` (`VITE_USE_MOCKS=false`, `VITE_API_URL=`) pentru build-ul
+de producție și `.env.mock` (`VITE_USE_MOCKS=true`) pentru `npm run build:mock`.
 
 ## Structură
 

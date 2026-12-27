@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "version": "0.0.1",
+  "db": "ok",
+  "redis": "ok",
+  "storage": "ok"
+}
