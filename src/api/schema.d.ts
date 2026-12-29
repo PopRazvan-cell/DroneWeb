@@ -4,6 +4,43 @@
  */
 
 export interface paths {
+    "/api/v1/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Healthz */
+        get: operations["healthz_api_v1_healthz_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meta/classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Classes
+         * @description Return every class code from contracts §5.
+         */
+        get: operations["list_classes_api_v1_meta_classes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/farms": {
         parameters: {
             query?: never;
@@ -39,197 +76,6 @@ export interface paths {
         head?: never;
         /** Update Farm */
         patch: operations["update_farm_api_v1_farms__farm_id__patch"];
-        trace?: never;
-    };
-    "/api/v1/files/media/{media_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Serve Media File */
-        get: operations["serve_media_file_api_v1_files_media__media_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/files/media/{media_id}/thumbnail": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Serve Media Thumbnail */
-        get: operations["serve_media_thumbnail_api_v1_files_media__media_id__thumbnail_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/files/{key}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Serve Signed File */
-        get: operations["serve_signed_file_api_v1_files__key__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/flights": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Flights */
-        get: operations["list_flights_api_v1_flights_get"];
-        put?: never;
-        /** Create Flight */
-        post: operations["create_flight_api_v1_flights_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/flights/{flight_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Flight */
-        get: operations["get_flight_api_v1_flights__flight_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/flights/{flight_id}/capture-summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Capture Summary */
-        get: operations["get_capture_summary_api_v1_flights__flight_id__capture_summary_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/flights/{flight_id}/media": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Media */
-        get: operations["list_media_api_v1_flights__flight_id__media_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/flights/{flight_id}/upload-session": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Create Upload Session */
-        post: operations["create_upload_session_api_v1_flights__flight_id__upload_session_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/healthz": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Healthz */
-        get: operations["healthz_api_v1_healthz_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/media/{media_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Media */
-        get: operations["get_media_api_v1_media__media_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/meta/classes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Classes
-         * @description Return every class code from contracts §5.
-         */
-        get: operations["list_classes_api_v1_meta_classes_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/v1/parcels": {
@@ -304,6 +150,311 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/flights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Flights */
+        get: operations["list_flights_api_v1_flights_get"];
+        put?: never;
+        /** Create Flight */
+        post: operations["create_flight_api_v1_flights_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/flights/{flight_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Flight */
+        get: operations["get_flight_api_v1_flights__flight_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/flights/{flight_id}/upload-session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Upload Session */
+        post: operations["create_upload_session_api_v1_flights__flight_id__upload_session_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/flights/{flight_id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Media */
+        get: operations["list_media_api_v1_flights__flight_id__media_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/{media_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Media */
+        get: operations["get_media_api_v1_media__media_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/flights/{flight_id}/capture-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Capture Summary */
+        get: operations["get_capture_summary_api_v1_flights__flight_id__capture_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/media/{media_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve Media File */
+        get: operations["serve_media_file_api_v1_files_media__media_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/media/{media_id}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve Media Thumbnail */
+        get: operations["serve_media_thumbnail_api_v1_files_media__media_id__thumbnail_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Serve Signed File */
+        get: operations["serve_signed_file_api_v1_files__key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/missions/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Mission
+         * @description Preview flight lines, photo points and estimates without saving.
+         */
+        post: operations["preview_mission_api_v1_missions_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/missions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Missions */
+        get: operations["list_missions_api_v1_missions_get"];
+        put?: never;
+        /**
+         * Create Mission
+         * @description Plan and persist a mission in ``draft`` status.
+         */
+        post: operations["create_mission_api_v1_missions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/missions/{mission_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Mission
+         * @description Return mission detail, or the exact DroneApp JSON with ``?format=json``.
+         */
+        get: operations["get_mission_api_v1_missions__mission_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Mission */
+        delete: operations["delete_mission_api_v1_missions__mission_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Mission
+         * @description Rename a mission or mark it ready for DroneApp (draft -> ready).
+         */
+        patch: operations["update_mission_api_v1_missions__mission_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/missions/{mission_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Mission Endpoint
+         * @description Download a mission as internal JSON, KML or Litchi CSV.
+         */
+        get: operations["export_mission_endpoint_api_v1_missions__mission_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/missions/{mission_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Mission Runs
+         * @description List flight runs and progress for a mission (web detail view).
+         */
+        get: operations["list_mission_runs_api_v1_missions__mission_id__runs_get"];
+        put?: never;
+        /**
+         * Start Mission Run
+         * @description Start a DroneApp flight run and create/link its DroneAPI flight.
+         */
+        post: operations["start_mission_run_api_v1_missions__mission_id__runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mission-runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Mission Run */
+        get: operations["get_mission_run_api_v1_mission_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Patch Mission Run
+         * @description Finish a run as completed/aborted/partial and update mission status.
+         */
+        patch: operations["patch_mission_run_api_v1_mission_runs__run_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/mission-runs/{run_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Run Events
+         * @description Append a batch of DroneApp outbox events idempotently by ``event_id``.
+         */
+        post: operations["post_run_events_api_v1_mission_runs__run_id__events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/internal/tus-hooks": {
         parameters: {
             query?: never;
@@ -328,80 +479,73 @@ export interface components {
         /** Body_import_parcels_api_v1_parcels_import_post */
         Body_import_parcels_api_v1_parcels_import_post: {
             /**
-             * Commit
-             * @default false
-             */
-            commit: boolean;
-            /**
              * Farm Id
              * Format: uuid
              */
             farm_id: string;
             /** File */
             file: string;
+            /**
+             * Commit
+             * @default false
+             */
+            commit: boolean;
         };
         /** CaptureSummaryOut */
         CaptureSummaryOut: {
-            /** Avg Altitude M */
-            avg_altitude_m: number | null;
-            /** Capture End */
-            capture_end: string | null;
-            /** Capture Start */
-            capture_start: string | null;
-            /** Coverage Pct */
-            coverage_pct: number;
-            /** Gps Count */
-            gps_count: number;
             /** Media Count */
             media_count: number;
             /** Photo Count */
             photo_count: number;
+            /** Video Count */
+            video_count: number;
             /** Rejected Count */
             rejected_count: number;
             /** Rejected Reasons */
             rejected_reasons: {
                 [key: string]: unknown;
             }[];
-            /** Video Count */
-            video_count: number;
+            /** Capture Start */
+            capture_start: string | null;
+            /** Capture End */
+            capture_end: string | null;
+            /** Avg Altitude M */
+            avg_altitude_m: number | null;
+            /** Coverage Pct */
+            coverage_pct: number;
+            /** Gps Count */
+            gps_count: number;
+            /** Without Gps Count */
+            without_gps_count: number;
             /** Warning Counts */
             warning_counts: {
                 [key: string]: number;
             };
-            /** Without Gps Count */
-            without_gps_count: number;
         };
         /** ClassInfo */
         ClassInfo: {
-            /** Class Name */
-            class_name: string;
             /** Code */
             code: number;
+            /** Class Name */
+            class_name: string;
             /** Color */
             color: string | null;
         };
         /** CropCreate */
         CropCreate: {
-            /** Crop */
-            crop: string;
-            /** Row Spacing M */
-            row_spacing_m?: number | null;
             /** Season */
             season: number;
+            /** Crop */
+            crop: string;
             /** Sowing Date */
             sowing_date?: string | null;
             /** Target Density Per Ha */
             target_density_per_ha?: number | null;
+            /** Row Spacing M */
+            row_spacing_m?: number | null;
         };
         /** CropOut */
         CropOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Crop */
-            crop: string;
             /**
              * Id
              * Format: uuid
@@ -412,129 +556,175 @@ export interface components {
              * Format: uuid
              */
             parcel_id: string;
-            /** Row Spacing M */
-            row_spacing_m: number | null;
             /** Season */
             season: number;
+            /** Crop */
+            crop: string;
             /** Sowing Date */
             sowing_date: string | null;
             /** Target Density Per Ha */
             target_density_per_ha: number | null;
+            /** Row Spacing M */
+            row_spacing_m: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * DroneAppMissionOut
+         * @description Exact ``format_version=1`` mission contract consumed by DroneApp.
+         */
+        DroneAppMissionOut: {
+            /** Format Version */
+            format_version: number;
+            /** Mission Id */
+            mission_id: string;
+            /** Parcel Id */
+            parcel_id: string;
+            /** Name */
+            name: string;
+            /** Sha256 */
+            sha256: string;
+            /** Altitude M */
+            altitude_m: number;
+            /** Speed Ms */
+            speed_ms: number;
+            /** Gimbal Pitch Deg */
+            gimbal_pitch_deg: number;
+            /** Capture Mode */
+            capture_mode: string;
+            /** Photo Points */
+            photo_points: components["schemas"]["MissionPhotoPointOut"][];
+            /** Legs */
+            legs: components["schemas"]["MissionLegOut"][];
+            /** Battery Splits */
+            battery_splits: components["schemas"]["MissionBatterySplitOut"][];
+            /** Geofence */
+            geofence: {
+                [key: string]: unknown;
+            };
+            /** Limits */
+            limits: {
+                [key: string]: unknown;
+            };
+            estimates: components["schemas"]["MissionEstimatesOut"];
         };
         /** FarmCreate */
         FarmCreate: {
-            location: components["schemas"]["GeoJSONPoint"];
             /** Name */
             name: string;
+            location: components["schemas"]["GeoJSONPoint"];
             /** Notes */
             notes?: string | null;
         };
         /** FarmOut */
         FarmOut: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Name */
+            name: string;
             /** Location */
             location: {
                 [key: string]: unknown;
             };
-            /** Name */
-            name: string;
             /** Notes */
             notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** FarmUpdate */
         FarmUpdate: {
-            location?: components["schemas"]["GeoJSONPoint"] | null;
             /** Name */
             name?: string | null;
+            location?: components["schemas"]["GeoJSONPoint"] | null;
             /** Notes */
             notes?: string | null;
         };
         /** FlightCreate */
         FlightCreate: {
-            /** Altitude M */
-            altitude_m: number;
-            /**
-             * Flown At
-             * Format: date-time
-             */
-            flown_at: string;
-            /** Notes */
-            notes?: string | null;
             /**
              * Parcel Id
              * Format: uuid
              */
             parcel_id: string;
             /**
-             * Status
-             * @default planned
+             * Flown At
+             * Format: date-time
              */
-            status: string;
+            flown_at: string;
             /**
              * Type
              * @enum {string}
              */
             type: "post_rain" | "routine" | "reference_dry";
-        };
-        /** FlightOut */
-        FlightOut: {
             /** Altitude M */
             altitude_m: number;
             /**
-             * Created At
-             * Format: date-time
+             * Status
+             * @default planned
              */
-            created_at: string;
-            /**
-             * Flown At
-             * Format: date-time
-             */
-            flown_at: string;
+            status: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** FlightOut */
+        FlightOut: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Notes */
-            notes: string | null;
             /**
              * Parcel Id
              * Format: uuid
              */
             parcel_id: string;
-            /** Status */
-            status: string;
+            /**
+             * Flown At
+             * Format: date-time
+             */
+            flown_at: string;
             /** Type */
             type: string;
+            /** Altitude M */
+            altitude_m: number;
+            /** Status */
+            status: string;
+            /** Notes */
+            notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** GeoJSONPoint */
         GeoJSONPoint: {
-            /** Coordinates */
-            coordinates: number[];
             /**
              * Type
              * @constant
              */
             type: "Point";
+            /** Coordinates */
+            coordinates: number[];
         };
         /** GeoJSONPolygon */
         GeoJSONPolygon: {
-            /** Coordinates */
-            coordinates: unknown[];
             /**
              * Type
              * @enum {string}
              */
             type: "Polygon" | "MultiPolygon";
+            /** Coordinates */
+            coordinates: unknown[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -543,6 +733,13 @@ export interface components {
         };
         /** HealthResponse */
         HealthResponse: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded";
+            /** Version */
+            version: string;
             /**
              * Db
              * @enum {string}
@@ -554,82 +751,495 @@ export interface components {
              */
             redis: "ok" | "unavailable";
             /**
-             * Status
-             * @enum {string}
-             */
-            status: "ok" | "degraded";
-            /**
              * Storage
              * @enum {string}
              */
             storage: "ok" | "unavailable";
-            /** Version */
-            version: string;
         };
         /** ImportItem */
         ImportItem: {
+            /** Name */
+            name: string;
             /** Area Ha */
             area_ha: number;
             /** Geom */
             geom: {
                 [key: string]: unknown;
             };
-            /** Name */
-            name: string;
         };
         /** ImportResult */
         ImportResult: {
-            /** Committed */
-            committed: number;
             /** Items */
             items: components["schemas"]["ImportItem"][];
             /** Total */
             total: number;
+            /** Committed */
+            committed: number;
         };
         /** MediaOut */
         MediaOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Flight Id
+             * Format: uuid
+             */
+            flight_id: string;
+            /** Filename */
+            filename: string;
+            /** Media Type */
+            media_type: string;
+            /** Captured At */
+            captured_at: string | null;
+            /** Latitude */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
             /** Altitude M */
             altitude_m: number | null;
             /** Camera Make */
             camera_make: string | null;
             /** Camera Model */
             camera_model: string | null;
-            /** Captured At */
-            captured_at: string | null;
+            /** Quality Score */
+            quality_score: number | null;
+            /** Is Blurry */
+            is_blurry: boolean;
+            /** Status */
+            status: string;
+            /** Warnings */
+            warnings: string[] | null;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Sha256 */
+            sha256: string;
             /** File Url */
             file_url: string;
-            /** Filename */
-            filename: string;
+            /** Thumbnail Url */
+            thumbnail_url: string | null;
+        };
+        /** MissionBatterySplitOut */
+        MissionBatterySplitOut: {
+            /** Battery */
+            battery: number;
+            /** First Point */
+            first_point: number;
+            /** Last Point */
+            last_point: number;
+        };
+        /**
+         * MissionCreate
+         * @description Create and save a mission from planner parameters.
+         */
+        MissionCreate: {
             /**
-             * Flight Id
+             * Altitude M
+             * @default 80
+             */
+            altitude_m: number;
+            /**
+             * Front Overlap
+             * @default 0.7
+             */
+            front_overlap: number;
+            /**
+             * Side Overlap
+             * @default 0.75
+             */
+            side_overlap: number;
+            /**
+             * Max Speed Ms
+             * @default 6
+             */
+            max_speed_ms: number;
+            /** Line Angle Deg */
+            line_angle_deg?: number | null;
+            /**
+             * Buffer M
+             * @default 5
+             */
+            buffer_m: number;
+            /**
+             * Gimbal Pitch Deg
+             * @default -90
+             */
+            gimbal_pitch_deg: number;
+            /**
+             * Capture Mode
+             * @default hover
+             * @enum {string}
+             */
+            capture_mode: "hover" | "fly_through";
+            /**
+             * Usable Flight Min
+             * @default 18
+             */
+            usable_flight_min: number;
+            /**
+             * Home Reserve Min
+             * @default 2
+             */
+            home_reserve_min: number;
+            /**
+             * Turn Penalty S
+             * @default 8
+             */
+            turn_penalty_s: number;
+            /**
+             * Max Altitude M
+             * @default 120
+             */
+            max_altitude_m: number;
+            /**
+             * Max Distance M
+             * @default 500
+             */
+            max_distance_m: number;
+            /**
+             * Min Battery Pct To Continue
+             * @default 30
+             */
+            min_battery_pct_to_continue: number;
+            /**
+             * Parcel Id
              * Format: uuid
              */
-            flight_id: string;
+            parcel_id: string;
+            /** Name */
+            name?: string | null;
+        };
+        /** MissionDetailOut */
+        MissionDetailOut: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Is Blurry */
-            is_blurry: boolean;
-            /** Latitude */
-            latitude: number | null;
-            /** Longitude */
-            longitude: number | null;
-            /** Media Type */
-            media_type: string;
-            /** Quality Score */
-            quality_score: number | null;
-            /** Sha256 */
-            sha256: string;
-            /** Size Bytes */
-            size_bytes: number;
+            /**
+             * Parcel Id
+             * Format: uuid
+             */
+            parcel_id: string;
+            /** Name */
+            name: string;
             /** Status */
             status: string;
-            /** Thumbnail Url */
-            thumbnail_url: string | null;
-            /** Warnings */
-            warnings: string[] | null;
+            /** Altitude M */
+            altitude_m: number;
+            /** Speed Ms */
+            speed_ms: number;
+            /** Gimbal Pitch Deg */
+            gimbal_pitch_deg: number;
+            /** Capture Mode */
+            capture_mode: string;
+            estimates: components["schemas"]["MissionEstimatesOut"];
+            /** Gsd Cm */
+            gsd_cm: number;
+            /** Sha256 */
+            sha256: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Format Version */
+            format_version: number;
+            /** Photo Points */
+            photo_points: components["schemas"]["MissionPhotoPointOut"][];
+            /** Legs */
+            legs: components["schemas"]["MissionLegOut"][];
+            /** Battery Splits */
+            battery_splits: components["schemas"]["MissionBatterySplitOut"][];
+            /** Geofence */
+            geofence: {
+                [key: string]: unknown;
+            };
+            /** Limits */
+            limits: {
+                [key: string]: unknown;
+            };
+            /** Lines */
+            lines: components["schemas"]["MissionLineOut"][];
+            /** Params */
+            params: {
+                [key: string]: unknown;
+            };
+            /** Path Length M */
+            path_length_m: number;
+        };
+        /** MissionEstimatesOut */
+        MissionEstimatesOut: {
+            /** Duration Min */
+            duration_min: number;
+            /** Photos */
+            photos: number;
+            /** Batteries */
+            batteries: number;
+        };
+        /** MissionLegOut */
+        MissionLegOut: {
+            /** Index */
+            index: number;
+            /** Start Point */
+            start_point: number;
+            /** End Point */
+            end_point: number;
+        };
+        /** MissionLineOut */
+        MissionLineOut: {
+            /** Leg Index */
+            leg_index: number;
+            /** Coordinates */
+            coordinates: number[][];
+        };
+        /** MissionOut */
+        MissionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Parcel Id
+             * Format: uuid
+             */
+            parcel_id: string;
+            /** Name */
+            name: string;
+            /** Status */
+            status: string;
+            /** Altitude M */
+            altitude_m: number;
+            /** Speed Ms */
+            speed_ms: number;
+            /** Gimbal Pitch Deg */
+            gimbal_pitch_deg: number;
+            /** Capture Mode */
+            capture_mode: string;
+            estimates: components["schemas"]["MissionEstimatesOut"];
+            /** Gsd Cm */
+            gsd_cm: number;
+            /** Sha256 */
+            sha256: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** MissionPhotoPointOut */
+        MissionPhotoPointOut: {
+            /** Index */
+            index: number;
+            /** Lon */
+            lon: number;
+            /** Lat */
+            lat: number;
+            /** Leg */
+            leg: number;
+        };
+        /** MissionPlanPreviewOut */
+        MissionPlanPreviewOut: {
+            /** Format Version */
+            format_version: number;
+            /** Parcel Id */
+            parcel_id: string | null;
+            /** Name */
+            name: string;
+            /** Altitude M */
+            altitude_m: number;
+            /** Speed Ms */
+            speed_ms: number;
+            /** Gimbal Pitch Deg */
+            gimbal_pitch_deg: number;
+            /** Capture Mode */
+            capture_mode: string;
+            /** Photo Points */
+            photo_points: components["schemas"]["MissionPhotoPointOut"][];
+            /** Legs */
+            legs: components["schemas"]["MissionLegOut"][];
+            /** Battery Splits */
+            battery_splits: components["schemas"]["MissionBatterySplitOut"][];
+            /** Geofence */
+            geofence: {
+                [key: string]: unknown;
+            };
+            /** Limits */
+            limits: {
+                [key: string]: unknown;
+            };
+            estimates: components["schemas"]["MissionEstimatesOut"];
+            /** Lines */
+            lines: components["schemas"]["MissionLineOut"][];
+            /** Gsd Cm */
+            gsd_cm: number;
+            /** Path Length M */
+            path_length_m: number;
+        };
+        /** MissionPlanRequest */
+        MissionPlanRequest: {
+            /**
+             * Altitude M
+             * @default 80
+             */
+            altitude_m: number;
+            /**
+             * Front Overlap
+             * @default 0.7
+             */
+            front_overlap: number;
+            /**
+             * Side Overlap
+             * @default 0.75
+             */
+            side_overlap: number;
+            /**
+             * Max Speed Ms
+             * @default 6
+             */
+            max_speed_ms: number;
+            /** Line Angle Deg */
+            line_angle_deg?: number | null;
+            /**
+             * Buffer M
+             * @default 5
+             */
+            buffer_m: number;
+            /**
+             * Gimbal Pitch Deg
+             * @default -90
+             */
+            gimbal_pitch_deg: number;
+            /**
+             * Capture Mode
+             * @default hover
+             * @enum {string}
+             */
+            capture_mode: "hover" | "fly_through";
+            /**
+             * Usable Flight Min
+             * @default 18
+             */
+            usable_flight_min: number;
+            /**
+             * Home Reserve Min
+             * @default 2
+             */
+            home_reserve_min: number;
+            /**
+             * Turn Penalty S
+             * @default 8
+             */
+            turn_penalty_s: number;
+            /**
+             * Max Altitude M
+             * @default 120
+             */
+            max_altitude_m: number;
+            /**
+             * Max Distance M
+             * @default 500
+             */
+            max_distance_m: number;
+            /**
+             * Min Battery Pct To Continue
+             * @default 30
+             */
+            min_battery_pct_to_continue: number;
+            /**
+             * Parcel Id
+             * Format: uuid
+             */
+            parcel_id: string;
+            /** Name */
+            name?: string | null;
+        };
+        /** MissionRunCreate */
+        MissionRunCreate: {
+            /** Pilot */
+            pilot?: string | null;
+        };
+        /** MissionRunOut */
+        MissionRunOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Mission Id
+             * Format: uuid
+             */
+            mission_id: string;
+            /** Flight Id */
+            flight_id: string | null;
+            /** Pilot */
+            pilot: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Last Point Index */
+            last_point_index: number | null;
+            /** Photos Taken */
+            photos_taken: number;
+            /** Events Count */
+            events_count: number;
+        };
+        /** MissionRunStartedOut */
+        MissionRunStartedOut: {
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            /**
+             * Mission Id
+             * Format: uuid
+             */
+            mission_id: string;
+            /**
+             * Flight Id
+             * Format: uuid
+             */
+            flight_id: string;
+            /** Resume From Index */
+            resume_from_index?: number | null;
+        };
+        /** MissionRunUpdate */
+        MissionRunUpdate: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "completed" | "aborted" | "partial";
+            /** Last Point Index */
+            last_point_index?: number | null;
+        };
+        /** MissionUpdate */
+        MissionUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Status */
+            status?: ("draft" | "ready") | null;
         };
         /** Page[FarmOut] */
         Page_FarmOut_: {
@@ -652,6 +1262,20 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Page[MissionOut] */
+        Page_MissionOut_: {
+            /** Items */
+            items: components["schemas"]["MissionOut"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[MissionRunOut] */
+        Page_MissionRunOut_: {
+            /** Items */
+            items: components["schemas"]["MissionRunOut"][];
+            /** Total */
+            total: number;
+        };
         /** Page[ParcelOut] */
         Page_ParcelOut_: {
             /** Items */
@@ -661,48 +1285,48 @@ export interface components {
         };
         /** ParcelCreate */
         ParcelCreate: {
-            /** Apia Code */
-            apia_code?: string | null;
             /**
              * Farm Id
              * Format: uuid
              */
             farm_id: string;
-            geom: components["schemas"]["GeoJSONPolygon"];
             /** Name */
             name: string;
+            geom: components["schemas"]["GeoJSONPolygon"];
+            /** Apia Code */
+            apia_code?: string | null;
             /** Notes */
             notes?: string | null;
         };
         /** ParcelOut */
         ParcelOut: {
-            /** Apia Code */
-            apia_code: string | null;
-            /** Area Ha */
-            area_ha: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Farm Id
-             * Format: uuid
-             */
-            farm_id: string;
-            /** Geom */
-            geom: {
-                [key: string]: unknown;
-            };
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /**
+             * Farm Id
+             * Format: uuid
+             */
+            farm_id: string;
             /** Name */
             name: string;
+            /** Geom */
+            geom: {
+                [key: string]: unknown;
+            };
+            /** Area Ha */
+            area_ha: number;
+            /** Apia Code */
+            apia_code: string | null;
             /** Notes */
             notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -711,35 +1335,67 @@ export interface components {
         };
         /** ParcelUpdate */
         ParcelUpdate: {
-            /** Apia Code */
-            apia_code?: string | null;
-            geom?: components["schemas"]["GeoJSONPolygon"] | null;
             /** Name */
             name?: string | null;
+            geom?: components["schemas"]["GeoJSONPolygon"] | null;
+            /** Apia Code */
+            apia_code?: string | null;
             /** Notes */
             notes?: string | null;
         };
+        /** RunEventIn */
+        RunEventIn: {
+            /**
+             * Event Id
+             * Format: uuid
+             */
+            event_id: string;
+            /** Type */
+            type: string;
+            /** Timestamp */
+            timestamp?: string | null;
+            /** Point Index */
+            point_index?: number | null;
+            /** Filename */
+            filename?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** RunEventsIn */
+        RunEventsIn: {
+            /** Events */
+            events: components["schemas"]["RunEventIn"][];
+        };
+        /** RunEventsOut */
+        RunEventsOut: {
+            /** Accepted */
+            accepted: number;
+            /** Duplicates */
+            duplicates: number;
+            /** Total */
+            total: number;
+        };
         /** UploadSessionOut */
         UploadSessionOut: {
-            /** Max File Size */
-            max_file_size: number;
             /** Tus Endpoint */
             tus_endpoint: string;
             /** Upload Token */
             upload_token: string;
+            /** Max File Size */
+            max_file_size: number;
         };
         /** ValidationError */
         ValidationError: {
-            /** Context */
-            ctx?: Record<string, never>;
-            /** Input */
-            input?: unknown;
             /** Location */
             loc: (string | number)[];
             /** Message */
             msg: string;
             /** Error Type */
             type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -750,6 +1406,55 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    healthz_api_v1_healthz_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+            /** @description One or more dependencies are down */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    list_classes_api_v1_meta_classes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassInfo"][];
+                };
+            };
+        };
+    };
     list_farms_api_v1_farms_get: {
         parameters: {
             query?: {
@@ -906,386 +1611,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    serve_media_file_api_v1_files_media__media_id__get: {
-        parameters: {
-            query: {
-                exp: number;
-                sig: string;
-            };
-            header?: never;
-            path: {
-                media_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    serve_media_thumbnail_api_v1_files_media__media_id__thumbnail_get: {
-        parameters: {
-            query: {
-                exp: number;
-                sig: string;
-            };
-            header?: never;
-            path: {
-                media_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    serve_signed_file_api_v1_files__key__get: {
-        parameters: {
-            query: {
-                exp: number;
-                sig: string;
-            };
-            header?: never;
-            path: {
-                key: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_flights_api_v1_flights_get: {
-        parameters: {
-            query?: {
-                parcel_id?: string | null;
-                from?: string | null;
-                to?: string | null;
-                type?: string | null;
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Page_FlightOut_"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_flight_api_v1_flights_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FlightCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FlightOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_flight_api_v1_flights__flight_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                flight_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FlightOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_capture_summary_api_v1_flights__flight_id__capture_summary_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                flight_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CaptureSummaryOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_media_api_v1_flights__flight_id__media_get: {
-        parameters: {
-            query?: {
-                type?: string | null;
-                bbox?: string | null;
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                flight_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Page_MediaOut_"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_upload_session_api_v1_flights__flight_id__upload_session_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                flight_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadSessionOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    healthz_api_v1_healthz_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-            /** @description One or more dependencies are down */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-        };
-    };
-    get_media_api_v1_media__media_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                media_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MediaOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_classes_api_v1_meta_classes_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClassInfo"][];
                 };
             };
         };
@@ -1538,6 +1863,737 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CropOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_flights_api_v1_flights_get: {
+        parameters: {
+            query?: {
+                parcel_id?: string | null;
+                from?: string | null;
+                to?: string | null;
+                type?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_FlightOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_flight_api_v1_flights_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlightCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlightOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_flight_api_v1_flights__flight_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                flight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlightOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_upload_session_api_v1_flights__flight_id__upload_session_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                flight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_media_api_v1_flights__flight_id__media_get: {
+        parameters: {
+            query?: {
+                type?: string | null;
+                bbox?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                flight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_MediaOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_media_api_v1_media__media_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_capture_summary_api_v1_flights__flight_id__capture_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                flight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureSummaryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    serve_media_file_api_v1_files_media__media_id__get: {
+        parameters: {
+            query: {
+                exp: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    serve_media_thumbnail_api_v1_files_media__media_id__thumbnail_get: {
+        parameters: {
+            query: {
+                exp: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    serve_signed_file_api_v1_files__key__get: {
+        parameters: {
+            query: {
+                exp: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_mission_api_v1_missions_plan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MissionPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionPlanPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_missions_api_v1_missions_get: {
+        parameters: {
+            query?: {
+                parcel_id?: string | null;
+                status?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_MissionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_mission_api_v1_missions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MissionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_mission_api_v1_missions__mission_id__get: {
+        parameters: {
+            query?: {
+                format?: "json" | null;
+            };
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DroneAppMissionOut"] | components["schemas"]["MissionDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_mission_api_v1_missions__mission_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_mission_api_v1_missions__mission_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MissionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_mission_endpoint_api_v1_missions__mission_id__export_get: {
+        parameters: {
+            query?: {
+                format?: "json" | "kml" | "litchi_csv";
+            };
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_mission_runs_api_v1_missions__mission_id__runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_MissionRunOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_mission_run_api_v1_missions__mission_id__runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mission_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MissionRunCreate"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionRunStartedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_mission_run_api_v1_mission_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionRunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_mission_run_api_v1_mission_runs__run_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MissionRunUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MissionRunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_run_events_api_v1_mission_runs__run_id__events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunEventsIn"] | components["schemas"]["RunEventIn"][];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunEventsOut"];
                 };
             };
             /** @description Validation Error */

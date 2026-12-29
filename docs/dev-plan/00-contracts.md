@@ -62,11 +62,11 @@ agridrone-web/
 
 ## 4. Configurare
 
-| Variabilă        | Exemplu                             |
-| ---------------- | ----------------------------------- |
-| `VITE_API_URL`   | `http://localhost:7100`             |
-| `VITE_USE_MOCKS` | `true` (MSW) sau `false` (API real) |
-| `VITE_DEV_TOKEN` | `dev-token`                         |
+| Variabilă        | Exemplu                                  |
+| ---------------- | ---------------------------------------- |
+| `VITE_API_URL`   | `https://api.agridrone.binarysquad.club` |
+| `VITE_USE_MOCKS` | `true` (MSW) sau `false` (API real)      |
+| `VITE_DEV_TOKEN` | `dev-token`                              |
 
 **În producție:** `VITE_API_URL` e gol, iar web-ul apelează `/api/...` relativ (același domeniu, în spatele Caddy). Așa aceeași imagine merge pe orice server. `VITE_DEV_TOKEN` nu există în build-ul de producție; autentificarea reală vine din API.
 

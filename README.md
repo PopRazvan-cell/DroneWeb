@@ -102,6 +102,9 @@ docker compose up -d --build
 
 ## Mock-uri MSW
 
+> În development, `npm run dev` folosește implicit **API-ul real** (`https://api.agridrone.binarysquad.club`).
+> MSW rămâne disponibil pentru teste/e2e și ca opțiune offline (`VITE_USE_MOCKS=true`).
+
 - MSW pornește **numai când `VITE_USE_MOCKS=true`**:
   - în browser: `src/main.tsx` importă dinamic `src/mocks/browser.ts` și pornește worker-ul
     (`mockServiceWorker.js` este servit de pluginul `msw/vite` doar când mock-urile sunt active);
@@ -126,20 +129,21 @@ docker compose up -d --build
 
 Vezi [`.env.example`](.env.example):
 
-| Variabilă        | Exemplu                 | Rol                                         |
-| ---------------- | ----------------------- | ------------------------------------------- |
-| `VITE_API_URL`   | `http://localhost:7100` | URL-ul API-ului (gol în producție → `/api`) |
-| `VITE_USE_MOCKS` | `true`                  | `true` = MSW, `false` = API real            |
-| `VITE_DEV_TOKEN` | `dev-token`             | Token-ul de dezvoltare (`Authorization`)    |
+| Variabilă        | Exemplu                                  | Rol                                         |
+| ---------------- | ---------------------------------------- | ------------------------------------------- |
+| `VITE_API_URL`   | `https://api.agridrone.binarysquad.club` | URL-ul API-ului (gol în producție → `/api`) |
+| `VITE_USE_MOCKS` | `false`                                  | `true` = MSW, `false` = API real            |
+| `VITE_DEV_TOKEN` | `dev-token`                              | Token-ul de dezvoltare (`Authorization`)    |
 
 În plus, proiectul are:
 
-- `.env.development` — folosit automat de `npm run dev`: `VITE_USE_MOCKS=true` (MSW activ, aplicația
-  merge fără backend) + `VITE_DEV_TOKEN=dev-token`. Pentru API-ul real local, creează
-  `.env.development.local` (ignorat de git) cu `VITE_USE_MOCKS=false` și
-  `VITE_API_URL=http://localhost:7100` (portul host publicat de `docker compose` în `agridrone-api`);
+- `.env.development` — folosit automat de `npm run dev`: API-ul real
+  `https://api.agridrone.binarysquad.club` (`VITE_USE_MOCKS=false`, `VITE_DEV_TOKEN=dev-token`);
 - `.env.production` — `VITE_USE_MOCKS=false`, `VITE_API_URL=`, folosit de `npm run build`;
-- `.env.mock` — `VITE_USE_MOCKS=true`, folosit de `npm run build:mock`.
+- `.env.mock` — `VITE_USE_MOCKS=true`, folosit de `npm run build:mock` (teste Playwright/MSW).
+
+Pentru a lucra local fără backend, creează `.env.development.local` (ignorat de git) cu
+`VITE_USE_MOCKS=true` și `VITE_API_URL=`.
 
 ## Structură
 

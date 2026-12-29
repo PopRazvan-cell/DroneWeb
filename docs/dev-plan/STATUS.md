@@ -151,16 +151,20 @@ commit + push, apoi actualizarea acestui fișier.
   `src/lib/i18n.ts`. A doua fermă din `src/mocks/fixtures/farms.json` a fost adăugată pentru e2e.
   `e2e` rulează acum pe `build:mock` (MSW activ) pentru toate testele Playwright; `gate:w0`
   verifică build-ul de producție fără MSW, apoi face `build:mock` pentru `e2e/smoke.spec.ts`.
-- **Fix dev după W05:** fără `.env` local, `npm run dev` nu avea `VITE_USE_MOCKS=true`, deci MSW nu
-  pornea și cererile `/api/v1/...` ajungeau la serverul Vite (HTML în loc de JSON) → `NetworkError`
-  („Nu s-a putut contacta API-ul.”). Am adăugat `.env.development` (încărcat automat de Vite în
-  development) cu `VITE_USE_MOCKS=true`, `VITE_API_URL=http://localhost:8000` și
-  `VITE_DEV_TOKEN=dev-token`; acum `npm run dev` pornește cu mock-uri fără configurare
-  suplimentară. Pentru API real local se folosește `.env.development.local` cu
-  `VITE_USE_MOCKS=false` și `VITE_API_URL=http://localhost:7100` (portul host publicat de
-  `agridrone-api` în `docker compose`; `8000` este doar portul intern al containerului). Verificat
-  în Chromium pe `:5173`: redirect la
-  `/farms/<id>/map`, „Hartă fermă”, selector „Ferma Bărăgan”, zero erori în consolă.
+- **API real în development (2026-12-29):** `npm run dev` folosește acum API-ul real
+  `https://api.agridrone.binarysquad.club` (`VITE_USE_MOCKS=false`, `VITE_DEV_TOKEN=dev-token` în
+  `.env.development` și `.env.example`). `src/api/openapi.json` și `src/api/schema.d.ts` au fost
+  resincronizate din `https://api.agridrone.binarysquad.club/openapi.json` (25 rute, 47 scheme,
+  inclusiv `missions`, `missions/plan`, `missions/{id}/export`, `mission-runs`; contractul vechi
+  avea 17 rute din clone-ul local `DroneAPI`, în urmă). `api-version.txt` rămâne `v0.0.1`. Am șters
+  override-ul local `.env.development.local` care trimitea la `localhost:7100`. Verificat în
+  Chromium pe `:5173`: `GET /api/v1/farms?limit=200` → 200 de la API-ul real, redirect la
+  `/farms/<id>/map`, selector „Ferma Bărăgan (demo)”, zero erori în consolă. MSW rămâne doar pentru
+  teste/e2e (`.env.mock`) și ca opțiune offline (`.env.development.local` cu `VITE_USE_MOCKS=true`).
+- **Fix dev după W05 (istoric):** fără `.env` local, `npm run dev` nu avea `VITE_USE_MOCKS=true`,
+  deci MSW nu pornea și cererile `/api/v1/...` ajungeau la serverul Vite (HTML în loc de JSON) →
+  `NetworkError` („Nu s-a putut contacta API-ul.”). S-a adăugat `.env.development`, încărcat automat
+  de Vite în development; acum conține configurația API-ului real de mai sus.
 - **Verificări W05:** `npm run lint`, `npm run typecheck`, `npm run api:check`, `npm test`
   (57 teste în 17 fișiere), `npm run build` (bundle principal ~142 kB gzip + CSS ~29 kB gzip,
   `check-bundle-size` și `check-prod-bundle` OK) și `npm run e2e` (5 teste Playwright: smoke +
