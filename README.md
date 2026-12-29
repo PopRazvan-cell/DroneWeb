@@ -132,8 +132,14 @@ Vezi [`.env.example`](.env.example):
 | `VITE_USE_MOCKS` | `true`                  | `true` = MSW, `false` = API real            |
 | `VITE_DEV_TOKEN` | `dev-token`             | Token-ul de dezvoltare (`Authorization`)    |
 
-În plus, proiectul are `.env.production` (`VITE_USE_MOCKS=false`, `VITE_API_URL=`) pentru build-ul
-de producție și `.env.mock` (`VITE_USE_MOCKS=true`) pentru `npm run build:mock`.
+În plus, proiectul are:
+
+- `.env.development` — folosit automat de `npm run dev`: `VITE_USE_MOCKS=true` (MSW activ, aplicația
+  merge fără backend) + `VITE_DEV_TOKEN=dev-token`. Pentru API-ul real local, creează
+  `.env.development.local` (ignorat de git) cu `VITE_USE_MOCKS=false` și
+  `VITE_API_URL=http://localhost:8000`;
+- `.env.production` — `VITE_USE_MOCKS=false`, `VITE_API_URL=`, folosit de `npm run build`;
+- `.env.mock` — `VITE_USE_MOCKS=true`, folosit de `npm run build:mock`.
 
 ## Structură
 
