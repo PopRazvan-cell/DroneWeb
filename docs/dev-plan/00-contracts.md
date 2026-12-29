@@ -5,19 +5,19 @@
 
 ## 1. Stack
 
-| Ce | Alegere |
-|---|---|
-| Runtime | Node 22 LTS, `npm` |
-| Framework | React 18 + TypeScript (strict) + Vite |
-| Rutare și date | React Router, TanStack Query |
-| Client API | `openapi-fetch`, cu tipuri generate de `openapi-typescript` din `src/api/openapi.json` |
-| Hărți | MapLibre GL, `terra-draw` pentru desen, `maplibre-gl-compare` pentru swipe |
-| Grafice | ECharts |
-| UI | Tailwind (sau Mantine / shadcn: alegerea se fixează în pasul W05 și apoi nu se mai schimbă) |
-| Mock API | MSW (Mock Service Worker) |
-| Upload | Uppy (`@uppy/core`, `@uppy/dashboard`, `@uppy/tus`) |
-| Teste | Vitest + Testing Library; Playwright pentru e2e |
-| Lint / format | ESLint + Prettier |
+| Ce             | Alegere                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------- |
+| Runtime        | Node 22 LTS, `npm`                                                                      |
+| Framework      | React 18 + TypeScript (strict) + Vite                                                   |
+| Rutare și date | React Router, TanStack Query                                                            |
+| Client API     | `openapi-fetch`, cu tipuri generate de `openapi-typescript` din `src/api/openapi.json`  |
+| Hărți          | MapLibre GL, `terra-draw` pentru desen, `maplibre-gl-compare` pentru swipe              |
+| Grafice        | ECharts                                                                                 |
+| UI             | **Mantine** (`@mantine/core`, `@mantine/hooks`, `@mantine/notifications`), fixat în W05 |
+| Mock API       | MSW (Mock Service Worker)                                                               |
+| Upload         | Uppy (`@uppy/core`, `@uppy/dashboard`, `@uppy/tus`)                                     |
+| Teste          | Vitest + Testing Library; Playwright pentru e2e                                         |
+| Lint / format  | ESLint + Prettier                                                                       |
 
 ## 2. Structura repo-ului
 
@@ -62,11 +62,11 @@ agridrone-web/
 
 ## 4. Configurare
 
-| Variabilă | Exemplu |
-|---|---|
-| `VITE_API_URL` | `http://localhost:8000` |
+| Variabilă        | Exemplu                             |
+| ---------------- | ----------------------------------- |
+| `VITE_API_URL`   | `http://localhost:8000`             |
 | `VITE_USE_MOCKS` | `true` (MSW) sau `false` (API real) |
-| `VITE_DEV_TOKEN` | `dev-token` |
+| `VITE_DEV_TOKEN` | `dev-token`                         |
 
 **În producție:** `VITE_API_URL` e gol, iar web-ul apelează `/api/...` relativ (același domeniu, în spatele Caddy). Așa aceeași imagine merge pe orice server. `VITE_DEV_TOKEN` nu există în build-ul de producție; autentificarea reală vine din API.
 

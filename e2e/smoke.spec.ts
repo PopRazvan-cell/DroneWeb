@@ -16,7 +16,9 @@ test('pagina principală se încarcă fără erori în consolă', async ({ page 
 
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: i18n.app.title })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: i18n.pages.farmMap.title }),
+  ).toBeVisible();
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });

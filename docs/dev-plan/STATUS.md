@@ -1,7 +1,7 @@
 # Starea implementării
 
-**Ultima actualizare:** 2026-12-27
-**Pas curent:** **W05 — Layout, navigare și componente de bază** (următorul)
+**Ultima actualizare:** 2026-12-29
+**Pas curent:** **W06 — Componenta de hartă și legenda** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -28,8 +28,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W02 | [CI și imaginea Docker](w02-ci-docker.md)                       | ✅ Completat |
 | W03 | [Contractul API și clientul HTTP](w03-api-client.md)            | ✅ Completat |
 | W04 | [Mock-uri MSW](w04-msw-mocks.md)                                | ✅ Completat |
-| W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ⏳ Următorul |
-| W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ☐            |
+| W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ✅ Completat |
+| W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ⏳ Următorul |
 | W07 | [Harta fermei](w07-farm-map.md)                                 | ☐            |
 | W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ☐            |
 | W09 | [Grafice](w09-charts.md)                                        | ☐            |
@@ -131,6 +131,31 @@ commit + push, apoi actualizarea acestui fișier.
   `check-prod-bundle`. Build-ul mock a fost verificat manual în Chromium: `/api/v1/meta/classes` →
   200 cu 9 clase, `/api/v1/farms` → 200 cu 1 fermă, `?mock=error` → 500 `problem+json`,
   `?mock=empty` → listă goală. Scenariul `slow` este verificat în teste cu întârziere redusă.
+- **W05:** UI ales și fixat în `docs/dev-plan/00-contracts.md` §1: **Mantine** (`@mantine/core`,
+  `@mantine/hooks`, `@mantine/notifications` 8.3.18 — ultima linie compatibilă cu React 18; Mantine
+  9 cere React 19) + `react-router-dom` 7.18.8. `src/app/router.tsx` are rutele cu încărcare leneșă
+  per ecran (`lazy: () => import(...)`, fiecare modul exportă `Component`): `/` (redirect),
+  `/farms/:farmId/map`, `/farms/:farmId/parcels`, `/farms/:farmId/flights`, `/parcels/import`,
+  `/parcels/:parcelId`, `/parcels/:parcelId/compare`, `/flights/:flightId/upload`,
+  `/flights/:flightId/media`, `/analyses`, `/reports`, `/missions/new`, `/login` (fără AppShell),
+  `*` (NotFound). Rutele `/farms/:farmId/parcels` și `/farms/:farmId/flights` au fost adăugate ca
+  stub-uri pentru intrările din sidebar. `AppShellLayout` folosește Mantine `AppShell` (sidebar
+  Ferme · Parcele · Zboruri · Analize · Rapoarte, header cu `Burger` + selector fermă; sub 768 px
+  sidebar-ul devine meniu), `useFarms()` pe `GET /api/v1/farms`, ferma selectată în URL pe rutele
+  `/farms/:farmId/*` și în `localStorage` (`agridrone.selectedFarmId`, cu `try/catch`,
+  `src/lib/farmStorage.ts`); `RootRedirect` alege ferma salvată dacă există altfel prima fermă și
+  are stări `Loading`/`EmptyState`/`ErrorState`. Componente comune: `PageHeader`, `Loading`,
+  `EmptyState`, `ErrorState`, `RouteErrorBoundary` (atașat fiecărei rute), `ConfirmDialog`, `Toast`
+  (Mantine Notifications), `FarmSelector`. Toate textele și formatările (`formatPct`, `formatArea`,
+  `formatHa`, `formatM2`, `formatDate`, `formatDateTime` în `Europe/Bucharest`) sunt în
+  `src/lib/i18n.ts`. A doua fermă din `src/mocks/fixtures/farms.json` a fost adăugată pentru e2e.
+  `e2e` rulează acum pe `build:mock` (MSW activ) pentru toate testele Playwright; `gate:w0`
+  verifică build-ul de producție fără MSW, apoi face `build:mock` pentru `e2e/smoke.spec.ts`.
+- **Verificări W05:** `npm run lint`, `npm run typecheck`, `npm run api:check`, `npm test`
+  (57 teste în 17 fișiere), `npm run build` (bundle principal ~142 kB gzip + CSS ~29 kB gzip,
+  `check-bundle-size` și `check-prod-bundle` OK) și `npm run e2e` (5 teste Playwright: smoke +
+  sidebar, fermă persistentă între pagini/reload, rute directe, responsive 768/390 fără scroll
+  orizontal) trec.
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

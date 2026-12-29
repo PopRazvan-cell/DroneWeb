@@ -1,8 +1,9 @@
+import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
+import '@/styles.css';
 import { StrictMode } from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { createRoot } from 'react-dom/client';
 import { App } from '@/App';
-import { queryClient } from '@/lib/queryClient';
 
 function isMockServiceWorkerRegistration(registration: ServiceWorkerRegistration): boolean {
   return [registration.active, registration.waiting, registration.installing].some(
@@ -48,9 +49,7 @@ async function bootstrap(): Promise<void> {
 
   createRoot(rootElement).render(
     <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <App />
-      </QueryClientProvider>
+      <App />
     </StrictMode>,
   );
 }

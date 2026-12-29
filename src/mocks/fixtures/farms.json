@@ -9,7 +9,17 @@
       },
       "notes": "Fermă demo din câmpia Bărăganului, lângă Slobozia.",
       "created_at": "2026-04-01T08:00:00Z"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111112",
+      "name": "Ferma Câmpia Sud",
+      "location": {
+        "type": "Point",
+        "coordinates": [26.95, 44.42]
+      },
+      "notes": "Fermă demo secundară pentru selectorul de ferme.",
+      "created_at": "2026-04-02T09:00:00Z"
     }
   ],
-  "total": 1
+  "total": 2
 }

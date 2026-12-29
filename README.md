@@ -30,7 +30,7 @@ Aplicația pornește implicit pe `http://localhost:5173`.
 | `npm run format`            | Formatează codul cu Prettier                                         |
 | `npm run typecheck`         | Verifică tipurile (`tsc --noEmit`)                                   |
 | `npm test`                  | Rulează testele Vitest + Testing Library                             |
-| `npm run e2e`               | Construiește aplicația și rulează testele Playwright (Chromium)      |
+| `npm run e2e`               | Construiește build-ul mock (MSW) și rulează testele Playwright       |
 | `npm run api:sync`          | Copiază `openapi.json` (local sau `API_REF`) și regenerează tipurile |
 | `npm run api:types`         | Generează `src/api/schema.d.ts` din `src/api/openapi.json`           |
 | `npm run api:check`         | Verifică schema generată și `api-version.txt` (rulează în CI)        |
@@ -52,6 +52,27 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   răspunsurile `problem+json` în `ApiError { status, title, detail, type }`, respectiv erorile de
   rețea în `NetworkError`. Componentele nu apelează direct clientul, ci prin hook-uri TanStack Query
   (cheile sunt în `src/api/queryKeys.ts`; primul hook este `useClasses()`).
+
+## Interfață și navigare
+
+- **UI:** [Mantine](https://mantine.dev/) (`@mantine/core`, `@mantine/hooks`,
+  `@mantine/notifications`), alegere fixată în W05 și consemnată în
+  `docs/dev-plan/00-contracts.md` §1.
+- **Rute:** React Router cu încărcare leneșă per ecran (`src/app/router.tsx`): `/` →
+  `/farms/:farmId/map`, plus `/farms/:farmId/parcels`, `/farms/:farmId/flights`,
+  `/parcels/import`, `/parcels/:parcelId`, `/parcels/:parcelId/compare`,
+  `/flights/:flightId/upload`, `/flights/:flightId/media`, `/analyses`, `/reports`,
+  `/missions/new`, `/login` și `*` (NotFound). Ecranele sunt placeholder cu `PageHeader` până în
+  pașii lor.
+- **Layout:** `AppShell` cu sidebar (Ferme · Parcele · Zboruri · Analize · Rapoarte), header cu
+  selector de fermă și conținut; sub 768 px sidebar-ul devine meniu (`Burger`). Ferma selectată
+  este în URL pe rutele `/farms/:farmId/*` și reținută în `localStorage`
+  (`agridrone.selectedFarmId`, cu `try/catch`).
+- **Componente comune** (`src/components/`): `PageHeader`, `Loading`, `EmptyState`, `ErrorState`,
+  `RouteErrorBoundary` (per rută), `ConfirmDialog`, `Toast`, `FarmSelector`. Toate textele și
+  funcțiile de formatare (`formatPct`, `formatArea`, `formatDate` în `Europe/Bucharest`) sunt în
+  `src/lib/i18n.ts`.
+- **Login dev:** fără ecran; token-ul vine din `VITE_DEV_TOKEN`; `/login` este stub pentru W19.
 
 ## Docker și deploy local
 
@@ -97,7 +118,7 @@ docker compose up -d --build
   `parcels`, `flights`); fiecare cale există în `src/api/openapi.json` (test în
   `src/mocks/handlers.test.ts`). Endpoint-urile `missions` și tile-urile nu sunt încă în
   `openapi.json`, deci nu au handlere.
-- **Fixtures** în `src/mocks/fixtures/` (JSON: 1 fermă, 3 parcele, 3 zboruri, culturi, clase,
+- **Fixtures** în `src/mocks/fixtures/` (JSON: 2 ferme, 3 parcele, 3 zboruri, culturi, clase,
   health, capture summary) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
   `src/mocks/fixtures.test.ts`.
 
