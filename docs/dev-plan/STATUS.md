@@ -157,7 +157,9 @@ commit + push, apoi actualizarea acestui fișier.
   development) cu `VITE_USE_MOCKS=true`, `VITE_API_URL=http://localhost:8000` și
   `VITE_DEV_TOKEN=dev-token`; acum `npm run dev` pornește cu mock-uri fără configurare
   suplimentară. Pentru API real local se folosește `.env.development.local` cu
-  `VITE_USE_MOCKS=false`. Verificat în Chromium pe `:5173`: redirect la
+  `VITE_USE_MOCKS=false` și `VITE_API_URL=http://localhost:7100` (portul host publicat de
+  `agridrone-api` în `docker compose`; `8000` este doar portul intern al containerului). Verificat
+  în Chromium pe `:5173`: redirect la
   `/farms/<id>/map`, „Hartă fermă”, selector „Ferma Bărăgan”, zero erori în consolă.
 - **Verificări W05:** `npm run lint`, `npm run typecheck`, `npm run api:check`, `npm test`
   (57 teste în 17 fișiere), `npm run build` (bundle principal ~142 kB gzip + CSS ~29 kB gzip,

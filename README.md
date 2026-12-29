@@ -128,7 +128,7 @@ Vezi [`.env.example`](.env.example):
 
 | Variabilă        | Exemplu                 | Rol                                         |
 | ---------------- | ----------------------- | ------------------------------------------- |
-| `VITE_API_URL`   | `http://localhost:8000` | URL-ul API-ului (gol în producție → `/api`) |
+| `VITE_API_URL`   | `http://localhost:7100` | URL-ul API-ului (gol în producție → `/api`) |
 | `VITE_USE_MOCKS` | `true`                  | `true` = MSW, `false` = API real            |
 | `VITE_DEV_TOKEN` | `dev-token`             | Token-ul de dezvoltare (`Authorization`)    |
 
@@ -137,7 +137,7 @@ Vezi [`.env.example`](.env.example):
 - `.env.development` — folosit automat de `npm run dev`: `VITE_USE_MOCKS=true` (MSW activ, aplicația
   merge fără backend) + `VITE_DEV_TOKEN=dev-token`. Pentru API-ul real local, creează
   `.env.development.local` (ignorat de git) cu `VITE_USE_MOCKS=false` și
-  `VITE_API_URL=http://localhost:8000`;
+  `VITE_API_URL=http://localhost:7100` (portul host publicat de `docker compose` în `agridrone-api`);
 - `.env.production` — `VITE_USE_MOCKS=false`, `VITE_API_URL=`, folosit de `npm run build`;
 - `.env.mock` — `VITE_USE_MOCKS=true`, folosit de `npm run build:mock`.
 

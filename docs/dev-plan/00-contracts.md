@@ -64,7 +64,7 @@ agridrone-web/
 
 | Variabilă        | Exemplu                             |
 | ---------------- | ----------------------------------- |
-| `VITE_API_URL`   | `http://localhost:8000`             |
+| `VITE_API_URL`   | `http://localhost:7100`             |
 | `VITE_USE_MOCKS` | `true` (MSW) sau `false` (API real) |
 | `VITE_DEV_TOKEN` | `dev-token`                         |
 
