@@ -95,12 +95,11 @@ export async function unwrap<T>(resultPromise: Promise<ApiResult<T>>): Promise<T
   return result.data;
 }
 
+// Token-ul e „coaptă” doar dacă VITE_DEV_TOKEN e setat explicit la build.
+// Build-ul de producție standard nu îl are; staging-ul pe API-ul dev îl poate seta
+// local (`.env.production.local`), până la autentificarea reală din W19.
 const devAuthMiddleware: Middleware = {
   onRequest({ request }) {
-    if (!import.meta.env.DEV) {
-      return;
-    }
-
     const token = import.meta.env.VITE_DEV_TOKEN;
     if (!token || request.headers.has('Authorization')) {
       return;

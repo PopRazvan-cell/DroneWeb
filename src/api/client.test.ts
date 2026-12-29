@@ -38,7 +38,7 @@ describe('clientul API', () => {
     vi.restoreAllMocks();
   });
 
-  it('adaugă header-ul Authorization: Bearer în dev și cere ruta corectă', async () => {
+  it('adaugă header-ul Authorization: Bearer când token-ul de dev e configurat', async () => {
     const { apiClient, unwrap } = await loadClient();
     fetchMock.mockResolvedValueOnce(
       jsonResponse([{ code: 3, class_name: 'water', color: '#1E88E5' }]),
