@@ -48,6 +48,38 @@ export const i18n = {
     noFarmsTitle: 'Nu există ferme',
     noFarmsDescription: 'Nu există nicio fermă disponibilă pentru afișare.',
   },
+  farmMap: {
+    metricLabel: 'Indicator afișat',
+    metrics: {
+      water: 'Apă',
+      gap: 'Goluri',
+    },
+    columns: {
+      name: 'Nume',
+      area: 'Suprafață',
+      kpi: 'KPI',
+      lastFlight: 'Ultimul zbor',
+    },
+    legendLabel: 'Scala de culori KPI',
+    buckets: {
+      low: '0–2%',
+      medium: '2–5%',
+      high: '5–10%',
+      critical: '> 10%',
+      noAnalysis: 'Fără analiză',
+    },
+    popupLabel: 'Detalii parcelă',
+    popup: {
+      crop: 'Cultură',
+      area: 'Suprafață',
+      lastFlight: 'Ultimul zbor',
+    },
+    openParcel: 'Deschide parcela',
+    noValue: '—',
+    emptyTitle: 'Ferma nu are parcele',
+    emptyDescription: 'Adaugă parcele pentru a le vedea pe hartă.',
+    importAction: 'Importă parcele',
+  },
   pages: {
     farmMap: {
       title: 'Hartă fermă',
@@ -103,7 +135,8 @@ export const i18n = {
     },
     devMap: {
       title: 'Hartă (test intern)',
-      description: 'Ortomozaic și strat de apă din fixture-uri, pentru testarea componentei de hartă.',
+      description:
+        'Ortomozaic și strat de apă din fixture-uri, pentru testarea componentei de hartă.',
     },
   },
 } as const;

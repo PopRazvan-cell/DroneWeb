@@ -79,6 +79,11 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   4326 trece direct în MapLibre, fără transformări), `useTileJson`, `classPaint` (culori din
   `/meta/classes`) și `<ClassLegend>`. Ruta internă `/dev/map` (doar în dev / `build:mock`)
   afișează ortomozaicul și stratul de apă din fixture-uri pentru testarea componentei.
+- **Harta fermei (`/farms/:farmId/map`):** parcele colorate după pragurile KPI din
+  `src/features/farm-map/colorScale.ts` (Apă/Goluri), listă laterală sortabilă, click pe parcelă
+  sau pe rând cu zoom, popup cu nume, cultură, suprafață, KPI și data ultimului zbor. Până la
+  `GET /farms/{id}/summary` (cerut în [docs/api-requests.md](docs/api-requests.md)) sumarul KPI
+  vine din `src/mocks/fixtures/farm-summary.json`.
 - **Login dev:** fără ecran; token-ul vine din `VITE_DEV_TOKEN`; `/login` este stub pentru W19.
 
 ## Docker și deploy local
@@ -129,10 +134,11 @@ docker compose up -d --build
   `src/mocks/handlers.test.ts`). Endpoint-urile `missions` și tile-urile nu sunt încă în
   `openapi.json`, deci nu au handlere.
 - **Fixtures** în `src/mocks/fixtures/` (JSON: 2 ferme, 3 parcele, 3 zboruri, culturi, clase,
-  health, capture summary) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
-  `src/mocks/fixtures.test.ts`. Pentru `/dev/map` există și fixture-uri de tilejson + tile-uri PNG
-  mici (`src/mocks/fixtures/tiles/`), servite de `src/mocks/handlers/tiles.ts` (marcat
-  `// TODO api-request`, deoarece endpoint-urile de tilejson/tile-uri nu sunt încă în `openapi.json`).
+  health, capture summary, `farm-summary.json` pentru KPI pe parcelă) sunt validate contra
+  schemelor de răspuns din OpenAPI cu Ajv în `src/mocks/fixtures.test.ts` (sumarul de fermă nu are
+  încă schemă în OpenAPI, fiind endpoint `TODO api-request`). Pentru `/dev/map` există și
+  fixture-uri de tilejson + tile-uri PNG mici (`src/mocks/fixtures/tiles/`), servite de
+  `src/mocks/handlers/tiles.ts` (marcat `// TODO api-request`).
 
 ## Variabile de mediu
 

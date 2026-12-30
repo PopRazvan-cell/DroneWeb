@@ -1,7 +1,7 @@
 # Starea implementării
 
 **Ultima actualizare:** 2026-12-30
-**Pas curent:** **W07 — Harta fermei** (următorul)
+**Pas curent:** **W08 — Detaliul parcelei** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -12,7 +12,7 @@ commit + push, apoi actualizarea acestui fișier.
 | ---- | ---------------------------------- | ------- | ------------ |
 | W0   | Foundations                        | W01–W02 | ✅ Completat |
 | W1   | App shell & mock layer             | W03–W06 | ✅ Completat |
-| W2   | Maps & parcel dashboard            | W07–W09 | ☐            |
+| W2   | Maps & parcel dashboard            | W07–W09 | ⏳ În lucru  |
 | W3   | Parcel data & mission planner      | W10–W11 | ☐            |
 | W4   | Upload & analyses                  | W12–W13 | ☐            |
 | W5   | Compare, gallery, reports          | W14–W16 | ☐            |
@@ -30,8 +30,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W04 | [Mock-uri MSW](w04-msw-mocks.md)                                | ✅ Completat |
 | W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ✅ Completat |
 | W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ✅ Completat |
-| W07 | [Harta fermei](w07-farm-map.md)                                 | ⏳ Următorul |
-| W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ☐            |
+| W07 | [Harta fermei](w07-farm-map.md)                                 | ✅ Completat |
+| W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ⏳ Următorul |
 | W09 | [Grafice](w09-charts.md)                                        | ☐            |
 | W10 | [Import și desen parcele](w10-parcel-import.md)                 | ☐            |
 | W11 | [Planificatorul de misiuni](w11-mission-planner.md)             | ☐            |
@@ -197,6 +197,31 @@ commit + push, apoi actualizarea acestui fișier.
   lat ~44.551 / lon ~27.101, punctul (27.10, 44.55) se proiectează în canvas, legenda arată
   `water` + `wet_soil`, zero erori în consolă). Avertismentul Vite despre chunk > 500 kB se referă
   la chunk-ul leneș MapLibre, exclus din bugetul de bundle principal.
+- **W07:** harta fermei refolosește `<MapView>` din W06 (o singură instanță de hartă) cu
+  `<GeoJsonLayer>` pentru umplere colorată după KPI și contururi (solid pentru parcele analizate,
+  punctat pentru cele fără analiză). `colorScale.ts` centralizează pragurile de produs
+  `0–2% / 2–5% / 5–10% / > 10%` (culori verde/galben/portocaliu/roșu, gri pentru valoare lipsă);
+  legenda afișează aceleași praguri. `ParcelList` e sortabilă pe nume, suprafață, KPI (indicatorul
+  activ) și ultimul zbor, cu valorile lipsă la final; click pe rând apelează `fitBounds` pe
+  bounding box-ul parcelei (fără transformări de coordonate). Popup-ul de pe hartă arată nume,
+  cultură (din `GET /parcels/{id}/crops`), suprafață (`area_ha` din API, formatat ha), KPI-ul activ
+  și data ultimului zbor, plus buton „Deschide parcela”. Comutatorul Apă/Goluri recolorează parcelele
+  prin `setData` pe același strat. Datele vin din API-urile existente (`GET /parcels?farm_id=`,
+  `GET /flights`, `GET /parcels/{id}/crops`); `GET /farms/{id}/summary` **nu există încă în
+  `openapi.json`** (nici pe API-ul live), așa că sumarul KPI vine din fixture-ul nou
+  `src/mocks/fixtures/farm-summary.json` (`src/features/farm-map/farmSummary.ts`, marcat
+  `TODO api-request`; pentru ID-uri reale diferite de fixture se face fallback demo în ordinea
+  parcelor). Cererea `api-request` este documentată în `docs/api-requests.md` (nu am putut deschide
+  issue pe GitHub din acest mediu — lipsește `gh`/token). Stările fermă fără parcele (cu link la
+  `/parcels/import`), eroare și încărcare sunt tratate în pagină.
+- **Verificări W07:** `npm run lint`, `npm run typecheck`, `npm run api:check`, `npm test`
+  (**81 teste în 25 fișiere**, inclusiv `colorScale.test.ts`, `ParcelList.test.tsx`,
+  `farmSummary.test.ts`), `npm run build` (bundle principal ~143 kB gzip + chunk leneș MapLibre
+  ~273 kB gzip + worker; fără MSW în producție) și `npm run e2e` (**7 teste Playwright**, inclusiv
+  `e2e/farm-map.spec.ts`: 3 parcele randate/colorate pe hartă după pragurile așteptate, click pe
+  parcelă → popup cu „sunflower”, `3,53 ha`, `8,4%`, `23.05.2026`, comutatorul Apă/Goluri schimbă
+  culorile și KPI-ul la `1,2%`, butonul „Deschide parcela” navighează la `/parcels/<id>`, zero erori
+  în consolă).
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

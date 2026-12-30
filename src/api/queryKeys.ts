@@ -7,6 +7,15 @@ export const queryKeys = {
     all: ['farms'] as const,
     list: () => ['farms', 'list'] as const,
   },
+  parcels: {
+    all: ['parcels'] as const,
+    list: (farmId?: string) => ['parcels', 'list', farmId ?? 'all'] as const,
+    crops: (parcelId: string) => ['parcels', 'crops', parcelId] as const,
+  },
+  flights: {
+    all: ['flights'] as const,
+    list: () => ['flights', 'list'] as const,
+  },
   map: {
     tileJson: (url: string) => ['map', 'tilejson', url] as const,
   },
