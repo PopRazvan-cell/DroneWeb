@@ -80,6 +80,75 @@ export const i18n = {
     emptyDescription: 'Adaugă parcele pentru a le vedea pe hartă.',
     importAction: 'Importă parcele',
   },
+  parcelDetail: {
+    layers: {
+      title: 'Straturi',
+      water: 'Apă',
+      wetSoil: 'Sol ud',
+      gap: 'Goluri',
+      weed: 'Buruieni',
+      dsm: 'Depresiuni (DSM)',
+      outline: 'Contur parcelă',
+      opacity: 'Opacitate',
+      noAnalysis: 'Nu există analiză pentru acest zbor.',
+    },
+    timeline: {
+      title: 'Zboruri',
+      label: 'Cronologie zboruri',
+      count: 'zboruri',
+      noAnalysis: 'Fără analiză',
+      selectLabel: 'Selectează zborul',
+      flightTypes: {
+        reference_dry: 'Referință uscat',
+        post_rain: 'După ploaie',
+      },
+    },
+    kpi: {
+      title: 'Indicatori analiză',
+      previous: 'față de zborul anterior',
+      noPrevious: 'fără zbor anterior',
+      pp: 'pp',
+      values: {
+        water_pct: 'Apă',
+        water_area_m2: 'Suprafață apă',
+        water_zones: 'Zone apă',
+        gap_pct: 'Goluri',
+        veg_cover_pct: 'Acoperire vegetală',
+        weed_pct: 'Buruieni',
+      },
+      emptyTitle: 'Fără analiză',
+      emptyDescription: 'Zborul selectat nu are încă o analiză finalizată.',
+      processingTitle: 'Analiză în procesare',
+      processingDescription: 'Zborul are ortomozaic, dar analiza este încă în procesare.',
+      failedTitle: 'Analiza a eșuat',
+      failedDescription: 'Nu există indicatori pentru analiza acestui zbor.',
+    },
+    popup: {
+      label: 'Detalii detecție',
+      className: 'Clasă',
+      area: 'Suprafață',
+      confidence: 'Încredere',
+    },
+    chart: {
+      title: 'Evoluție în timp',
+      placeholder: 'Graficele de evoluție vor fi adăugate în pasul W09.',
+    },
+    actions: {
+      compare: 'Compară',
+      gallery: 'Galerie',
+      export: 'Export',
+      newFlight: 'Zbor nou',
+    },
+    map: {
+      regionLabel: 'Harta parcelei',
+      noOrtho: 'Ortomozaicul nu este încă disponibil pentru acest zbor.',
+      detectionsLoading: 'Se încarcă detecțiile…',
+    },
+    emptyTitle: 'Parcela nu are zboruri',
+    emptyDescription: 'Nu există zboruri înregistrate pentru această parcelă.',
+    invalidTimeline: 'Răspunsul timeline nu este valid.',
+    invalidDetections: 'Răspunsul detecțiilor nu este valid.',
+  },
   pages: {
     farmMap: {
       title: 'Hartă fermă',
@@ -150,6 +219,29 @@ function formatNumber(value: number, fractionDigits: number): string {
 
 export function formatPct(value: number, fractionDigits = 1): string {
   return `${formatNumber(value, fractionDigits)}%`;
+}
+
+export function formatSignedNumber(value: number, fractionDigits = 1): string {
+  const formatted = formatNumber(Math.abs(value), fractionDigits);
+  if (value > 0) {
+    return `+${formatted}`;
+  }
+  if (value < 0) {
+    return `-${formatted}`;
+  }
+  return formatted;
+}
+
+export function formatSignedPctPoints(value: number, fractionDigits = 1): string {
+  return `${formatSignedNumber(value, fractionDigits)} pp`;
+}
+
+export function formatSignedM2(value: number, fractionDigits = 1): string {
+  return `${formatSignedNumber(value, fractionDigits)} m²`;
+}
+
+export function formatInteger(value: number): string {
+  return formatNumber(value, 0);
 }
 
 export function formatM2(value: number, fractionDigits = 0): string {

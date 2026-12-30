@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { resetMockDb } from './db';
 import { coreHandlers, handlers } from './handlers';
+import { parcelDetailHandlers } from './handlers/parcel-detail';
 import { tileHandlers } from './handlers/tiles';
 import { resetMockServer, startMockServer, stopMockServer } from './server';
 import { resetMockScenarioSettings, setMockScenarioOverride, setMockSlowDelayMs } from './scenario';
@@ -59,9 +60,15 @@ describe('handlerele MSW', () => {
       path.resolve(process.cwd(), 'src/mocks/handlers/tiles.ts'),
       'utf8',
     );
+    const parcelDetailSource = readFileSync(
+      path.resolve(process.cwd(), 'src/mocks/handlers/parcel-detail.ts'),
+      'utf8',
+    );
 
     expect(tilesSource).toContain('TODO api-request');
     expect(getMissingHandlerPaths(tileHandlers).length).toBeGreaterThan(0);
+    expect(parcelDetailSource).toContain('TODO api-request');
+    expect(getMissingHandlerPaths(parcelDetailHandlers).length).toBeGreaterThan(0);
   });
 });
 
@@ -97,9 +104,7 @@ describe('handlerele MSW prin server', () => {
     const tileJson = (await tileJsonResponse.json()) as { tiles: string[] };
     expect(tileJson.tiles).toContain('/api/v1/dev/tiles/ortho/{z}/{x}/{y}.png');
 
-    const tileResponse = await fetch(
-      'http://api.test/api/v1/dev/tiles/ortho/15/18850/11845.png',
-    );
+    const tileResponse = await fetch('http://api.test/api/v1/dev/tiles/ortho/15/18850/11845.png');
     expect(tileResponse.status).toBe(200);
     expect(tileResponse.headers.get('content-type')).toBe('image/png');
     const bytes = new Uint8Array(await tileResponse.arrayBuffer());
@@ -177,6 +182,44 @@ describe('handlerele MSW prin server', () => {
     const body = (await response.json()) as { items: unknown[]; total: number };
     expect(body.total).toBe(3);
     expect(elapsedMs).toBeGreaterThanOrEqual(30);
+  });
+
+  it('servește timeline-ul, detecțiile și tilejson-ul din fixtures pentru W08', async () => {
+    const timelineResponse = await fetch(
+      'http://api.test/api/v1/parcels/22222222-2222-4222-8222-222222222221/timeline',
+    );
+    expect(timelineResponse.status).toBe(200);
+    const timeline = (await timelineResponse.json()) as {
+      items: Array<{ flight: { id: string }; analysis: { id: string } | null }>;
+    };
+    expect(timeline.items).toHaveLength(3);
+    expect(timeline.items[2]?.flight.id).toBe('33333333-3333-4333-8333-333333333333');
+
+    const detectionsResponse = await fetch(
+      'http://api.test/api/v1/analyses/66666666-6666-4666-8666-666666666663/detections.geojson?class=water',
+    );
+    expect(detectionsResponse.status).toBe(200);
+    expect(detectionsResponse.headers.get('content-type')).toContain('application/geo+json');
+    const detections = (await detectionsResponse.json()) as {
+      features: Array<{ properties: { class_code: number } }>;
+    };
+    expect(detections.features.length).toBeGreaterThan(0);
+    expect(detections.features.every((feature) => feature.properties.class_code === 3)).toBe(true);
+
+    const tileJsonResponse = await fetch(
+      'http://api.test/api/v1/orthomosaics/55555555-5555-4555-8555-555555555553/tilejson?layer=ortho',
+    );
+    expect(tileJsonResponse.status).toBe(200);
+    const tileJson = (await tileJsonResponse.json()) as { tiles: string[] };
+    expect(tileJson.tiles).toContain(
+      '/api/v1/orthomosaics/55555555-5555-4555-8555-555555555553/tiles/{z}/{x}/{y}.png?layer=ortho',
+    );
+
+    const tileResponse = await fetch(
+      'http://api.test/api/v1/orthomosaics/55555555-5555-4555-8555-555555555553/tiles/15/18850/11845.png?layer=ortho',
+    );
+    expect(tileResponse.status).toBe(200);
+    expect(tileResponse.headers.get('content-type')).toBe('image/png');
   });
 
   it('filtrează zborurile după parcelă și tip', async () => {

@@ -1,7 +1,7 @@
 # Starea implementării
 
 **Ultima actualizare:** 2026-12-30
-**Pas curent:** **W08 — Detaliul parcelei** (următorul)
+**Pas curent:** **W09 — Grafice** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -31,8 +31,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ✅ Completat |
 | W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ✅ Completat |
 | W07 | [Harta fermei](w07-farm-map.md)                                 | ✅ Completat |
-| W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ⏳ Următorul |
-| W09 | [Grafice](w09-charts.md)                                        | ☐            |
+| W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ✅ Completat |
+| W09 | [Grafice](w09-charts.md)                                        | ⏳ Următorul |
 | W10 | [Import și desen parcele](w10-parcel-import.md)                 | ☐            |
 | W11 | [Planificatorul de misiuni](w11-mission-planner.md)             | ☐            |
 | W12 | [Upload zbor (Uppy + tus)](w12-flight-upload.md)                | ☐            |
@@ -233,6 +233,30 @@ commit + push, apoi actualizarea acestui fișier.
   (în `http`, lângă `mime.types`), iar `ci/docker-smoke.sh` verifică acum că orice `.mjs` din
   `/assets/` este servit cu Content-Type JavaScript. Necesită un nou deploy pentru a fi activ în
   producție.
+- **W08:** ecranul `/parcels/:parcelId` folosește `<MapView>` din W06 și păstrează starea în URL:
+  `?flight=<id>&layers=<listă>`; link-ul deschide aceeași vedere, iar schimbarea zborului actualizează
+  doar sursele/straturile, nu recrea harta. Harta afișează ortomozaicul zborului selectat exclusiv
+  prin tile-uri (`GET /api/v1/orthomosaics/{id}/tilejson?layer=ortho`) și șase straturi comutabile cu
+  opacitate — apă, sol ud, goluri, buruieni, depresiuni (DSM din `?layer=dsm`) și conturul parcelei.
+  Stratul vectorial folosește `classPaint(classes)` cu codurile/culorile din `GET /meta/classes`;
+  click pe o detecție deschide popup cu clasă, suprafață (`area_m2` din API) și încredere. Bara de
+  timp listează toate zborurile, cardurile KPI afișează numai valorile existente (`water_pct`,
+  `water_area_m2`, `water_zones`, `gap_pct`, `veg_cover_pct`, `weed_pct`) cu diferența față de
+  zborul anterior, iar un zbor cu ortomozaic fără analiză are stare clară de procesare (nu eroare).
+  Zona de grafice este rezervată pentru W09, iar acțiunile „Compară / Galerie / Export / Zbor nou”
+  duc la stub-urile W14/W15/W16/W12. `GET /parcels/{id}/timeline`,
+  `GET /analyses/{id}/detections.geojson` și tilejson-ul nu există încă în `openapi.json` (H4): sunt
+  simulate în `src/mocks/handlers/parcel-detail.ts` (`TODO api-request`) din fixture-urile
+  `parcel-timeline.json` și `detections.json`, iar cererile sunt documentate în `docs/api-requests.md`.
+  Pe API-ul real fără aceste endpoint-uri, pagina afișează starea de eroare până la H4.
+- **Verificări W08:** `npm run gate:w1` trece: `lint`, `typecheck`, `api:check`, **93 teste în 28
+  fișiere** (inclusiv `LayerToggle.test.tsx`, `Timeline.test.tsx`, `KpiCards.test.tsx`, test nou în
+  `fixtures.test.ts` și `handlers.test.ts`), `build` (bundle principal 144,33 kB gzip + chunk leneș
+  MapLibre 272,90 kB gzip + worker; fără MSW), `build:mock` și **8 teste Playwright** (inclusiv
+  `e2e/parcel-detail.spec.ts`: tilejson + tile-uri PNG încărcate, numai URL-uri de tile în Network,
+  stratul de apă randat, popup detecție cu `water`, `1.180,4 m²`, `94%`, KPI identice cu fixture-urile,
+  bara de timp schimbă zborul/ortomozaicul/detecțiile fără a recrea harta, comutatorul actualizează
+  URL-ul, zero erori în consolă).
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

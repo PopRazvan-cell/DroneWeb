@@ -1,0 +1,357 @@
+{
+  "66666666-6666-4666-8666-666666666661": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 701.4,
+          "confidence": 0.89
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1013, 44.5502],
+              [27.1022, 44.5502],
+              [27.1022, 44.5509],
+              [27.1013, 44.5509],
+              [27.1013, 44.5502]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 4,
+          "area_m2": 310.2,
+          "confidence": 0.8
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1022, 44.5503],
+              [27.1026, 44.5503],
+              [27.1026, 44.5509],
+              [27.1022, 44.5509],
+              [27.1022, 44.5503]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 6,
+          "area_m2": 512.8,
+          "confidence": 0.84
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1021, 44.5512],
+              [27.1028, 44.5512],
+              [27.1028, 44.5518],
+              [27.1021, 44.5518],
+              [27.1021, 44.5512]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 5,
+          "area_m2": 144.6,
+          "confidence": 0.77
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1015, 44.5512],
+              [27.1019, 44.5512],
+              [27.1019, 44.5516],
+              [27.1015, 44.5516],
+              [27.1015, 44.5512]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "66666666-6666-4666-8666-666666666662": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 1480.2,
+          "confidence": 0.93
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1011, 44.5501],
+              [27.1021, 44.5501],
+              [27.1021, 44.5508],
+              [27.1011, 44.5508],
+              [27.1011, 44.5501]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 1320.4,
+          "confidence": 0.9
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1022, 44.5504],
+              [27.103, 44.5504],
+              [27.103, 44.5512],
+              [27.1022, 44.5512],
+              [27.1022, 44.5504]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 905.9,
+          "confidence": 0.87
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1013, 44.551],
+              [27.1021, 44.551],
+              [27.1021, 44.5518],
+              [27.1013, 44.5518],
+              [27.1013, 44.551]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 4,
+          "area_m2": 420.8,
+          "confidence": 0.81
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1021, 44.5509],
+              [27.1025, 44.5509],
+              [27.1025, 44.5515],
+              [27.1021, 44.5515],
+              [27.1021, 44.5509]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 6,
+          "area_m2": 198.5,
+          "confidence": 0.79
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1024, 44.5516],
+              [27.1029, 44.5516],
+              [27.1029, 44.5519],
+              [27.1024, 44.5519],
+              [27.1024, 44.5516]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 5,
+          "area_m2": 112.4,
+          "confidence": 0.75
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1014, 44.5503],
+              [27.1018, 44.5503],
+              [27.1018, 44.5506],
+              [27.1014, 44.5506],
+              [27.1014, 44.5503]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "66666666-6666-4666-8666-666666666663": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 1180.4,
+          "confidence": 0.94
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1012, 44.5503],
+              [27.102, 44.5503],
+              [27.102, 44.5509],
+              [27.1012, 44.5509],
+              [27.1012, 44.5503]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 924.8,
+          "confidence": 0.91
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1023, 44.5508],
+              [27.1029, 44.5508],
+              [27.1029, 44.5515],
+              [27.1023, 44.5515],
+              [27.1023, 44.5508]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 3,
+          "area_m2": 860,
+          "confidence": 0.88
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1014, 44.5513],
+              [27.1019, 44.5513],
+              [27.1019, 44.5517],
+              [27.1014, 44.5517],
+              [27.1014, 44.5513]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 4,
+          "area_m2": 640.5,
+          "confidence": 0.82
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.102, 44.5503],
+              [27.1024, 44.5503],
+              [27.1024, 44.551],
+              [27.102, 44.551],
+              [27.102, 44.5503]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 6,
+          "area_m2": 230,
+          "confidence": 0.86
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1012, 44.5512],
+              [27.1014, 44.5512],
+              [27.1014, 44.5517],
+              [27.1012, 44.5517],
+              [27.1012, 44.5512]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 6,
+          "area_m2": 190,
+          "confidence": 0.8
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1025, 44.5516],
+              [27.1029, 44.5516],
+              [27.1029, 44.5518],
+              [27.1025, 44.5518],
+              [27.1025, 44.5516]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "class_code": 5,
+          "area_m2": 95,
+          "confidence": 0.78
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [27.1015, 44.5501],
+              [27.1018, 44.5501],
+              [27.1018, 44.55025],
+              [27.1015, 44.55025],
+              [27.1015, 44.5501]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

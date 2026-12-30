@@ -6,10 +6,12 @@ import { describe, expect, it } from 'vitest';
 import captureSummaryFixture from './fixtures/capture-summary.json';
 import classesFixture from './fixtures/classes.json';
 import cropsFixture from './fixtures/crops.json';
+import detectionsFixture from './fixtures/detections.json';
 import farmsFixture from './fixtures/farms.json';
 import flightsFixture from './fixtures/flights.json';
 import healthFixture from './fixtures/health.json';
 import parcelsFixture from './fixtures/parcels.json';
+import timelineFixture from './fixtures/parcel-timeline.json';
 
 type JsonObject = Record<string, unknown>;
 
@@ -113,5 +115,41 @@ describe('fixtures MSW', () => {
     expect(parcelsFixture.items.every((parcel) => farmIds.has(parcel.farm_id))).toBe(true);
     expect(flightsFixture.items.every((flight) => parcelIds.has(flight.parcel_id))).toBe(true);
     expect(cropsFixture.every((crop) => parcelIds.has(crop.parcel_id))).toBe(true);
+  });
+
+  it('leagă timeline-ul și detecțiile W08 de zborurile, parcelele și clasele existente', () => {
+    const parcelIds = new Set(parcelsFixture.items.map((parcel) => parcel.id));
+    const flightIds = new Set(flightsFixture.items.map((flight) => flight.id));
+    const classCodes = new Set(classesFixture.map((classInfo) => classInfo.code));
+    const timelineEntries = timelineFixture as Array<{
+      parcel_id: string;
+      items: Array<{
+        flight: { id: string; parcel_id: string };
+        analysis: { id: string } | null;
+      }>;
+    }>;
+    const detections = detectionsFixture as Record<
+      string,
+      {
+        type: string;
+        features: Array<{ properties: { class_code: number } }>;
+      }
+    >;
+
+    expect(timelineEntries.length).toBeGreaterThan(0);
+    for (const entry of timelineEntries) {
+      expect(parcelIds.has(entry.parcel_id)).toBe(true);
+      for (const item of entry.items) {
+        expect(parcelIds.has(item.flight.parcel_id)).toBe(true);
+        expect(flightIds.has(item.flight.id)).toBe(true);
+        if (item.analysis) {
+          const collection = detections[item.analysis.id];
+          expect(collection?.type).toBe('FeatureCollection');
+          expect(
+            collection?.features.every((feature) => classCodes.has(feature.properties.class_code)),
+          ).toBe(true);
+        }
+      }
+    }
   });
 });

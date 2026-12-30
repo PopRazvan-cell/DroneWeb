@@ -63,8 +63,8 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   `/farms/:farmId/map`, plus `/farms/:farmId/parcels`, `/farms/:farmId/flights`,
   `/parcels/import`, `/parcels/:parcelId`, `/parcels/:parcelId/compare`,
   `/flights/:flightId/upload`, `/flights/:flightId/media`, `/analyses`, `/reports`,
-  `/missions/new`, `/login` și `*` (NotFound). Ecranele sunt placeholder cu `PageHeader` până în
-  pașii lor.
+  `/missions/new`, `/login` și `*` (NotFound). Ecranele neatinse încă sunt placeholder cu
+  `PageHeader` până în pașii lor.
 - **Layout:** `AppShell` cu sidebar (Ferme · Parcele · Zboruri · Analize · Rapoarte), header cu
   selector de fermă și conținut; sub 768 px sidebar-ul devine meniu (`Burger`). Ferma selectată
   este în URL pe rutele `/farms/:farmId/*` și reținută în `localStorage`
@@ -84,6 +84,18 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   sau pe rând cu zoom, popup cu nume, cultură, suprafață, KPI și data ultimului zbor. Până la
   `GET /farms/{id}/summary` (cerut în [docs/api-requests.md](docs/api-requests.md)) sumarul KPI
   vine din `src/mocks/fixtures/farm-summary.json`.
+- **Detaliul parcelei (`/parcels/:parcelId`):** hartă `<MapView>` încadrată pe parcelă cu
+  ortomozaicul zborului selectat exclusiv prin tile-uri (`/orthomosaics/{id}/tilejson?layer=ortho`)
+  și straturi comutabile cu opacitate — apă, sol ud, goluri, buruieni, depresiuni (DSM din
+  `?layer=dsm`) și conturul parcelei. Culorile claselor vin numai din `/meta/classes`; click pe o
+  zonă detectată deschide popup-ul cu clasă, suprafață și încredere. Bara de timp listează toate
+  zborurile, iar selecția actualizează URL-ul (`?flight=<id>&layers=<listă>`) fără a recrea harta —
+  link-ul deschide exact aceeași vedere. Cardurile KPI afișează valorile existente și diferența
+  față de zborul anterior; un zbor cu ortomozaic dar fără analiză are o stare clară de procesare.
+  Acțiunile „Compară”, „Galerie”, „Export” și „Zbor nou” duc la rutele pașilor W14/W15/W16/W12, iar
+  zona de grafice este rezervată pentru W09. Până la H4, `GET /parcels/{id}/timeline`,
+  `GET /analyses/{id}/detections.geojson` și tilejson-ul sunt cerute în
+  [docs/api-requests.md](docs/api-requests.md) și servite din fixture-uri de MSW.
 - **Login dev:** fără ecran; token-ul vine din `VITE_DEV_TOKEN`; `/login` este stub pentru W19.
 
 ## Docker și deploy local
@@ -133,14 +145,17 @@ docker compose up -d --build
   (răspunsuri `500 problem+json`) și `?mock=slow` (întârziere de ~1,2 s, pentru stările de loading).
 - **Handlere tipate** din `src/api/schema.d.ts` în `src/mocks/handlers/` (`meta`, `farms`,
   `parcels`, `flights`); fiecare cale există în `src/api/openapi.json` (test în
-  `src/mocks/handlers.test.ts`). Endpoint-urile `missions` și tile-urile nu sunt încă în
-  `openapi.json`, deci nu au handlere.
+  `src/mocks/handlers.test.ts`). Endpoint-urile `missions`, tile-urile, timeline-ul și detecțiile
+  nu sunt încă în `openapi.json`, deci au handlere separate marcate `TODO api-request`
+  (`tiles.ts` pentru `/dev/map` și `parcel-detail.ts` pentru W08).
 - **Fixtures** în `src/mocks/fixtures/` (JSON: 2 ferme, 3 parcele, 3 zboruri, culturi, clase,
-  health, capture summary, `farm-summary.json` pentru KPI pe parcelă) sunt validate contra
-  schemelor de răspuns din OpenAPI cu Ajv în `src/mocks/fixtures.test.ts` (sumarul de fermă nu are
-  încă schemă în OpenAPI, fiind endpoint `TODO api-request`). Pentru `/dev/map` există și
-  fixture-uri de tilejson + tile-uri PNG mici (`src/mocks/fixtures/tiles/`), servite de
-  `src/mocks/handlers/tiles.ts` (marcat `// TODO api-request`).
+  health, capture summary, `farm-summary.json` pentru KPI pe parcelă, `parcel-timeline.json` și
+  `detections.json` pentru W08) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
+  `src/mocks/fixtures.test.ts` unde există schemă (sumarul de fermă, timeline-ul și detecțiile nu
+  au încă schemă în OpenAPI, fiind endpoint-uri `TODO api-request`; testele verifică relațiile
+  dintre ele). Pentru `/dev/map` și W08 există și fixture-uri de tilejson + tile-uri PNG mici
+  (`src/mocks/fixtures/tiles/`), servite de `src/mocks/handlers/tiles.ts` și
+  `src/mocks/handlers/parcel-detail.ts`.
 
 ## Variabile de mediu
 
