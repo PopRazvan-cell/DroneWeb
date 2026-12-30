@@ -1,7 +1,7 @@
 # Starea implementării
 
-**Ultima actualizare:** 2026-12-29
-**Pas curent:** **W06 — Componenta de hartă și legenda** (următorul)
+**Ultima actualizare:** 2026-12-30
+**Pas curent:** **W07 — Harta fermei** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -11,7 +11,7 @@ commit + push, apoi actualizarea acestui fișier.
 | Fază | Nume                               | Pași    | Stare        |
 | ---- | ---------------------------------- | ------- | ------------ |
 | W0   | Foundations                        | W01–W02 | ✅ Completat |
-| W1   | App shell & mock layer             | W03–W06 | ⏳ În lucru  |
+| W1   | App shell & mock layer             | W03–W06 | ✅ Completat |
 | W2   | Maps & parcel dashboard            | W07–W09 | ☐            |
 | W3   | Parcel data & mission planner      | W10–W11 | ☐            |
 | W4   | Upload & analyses                  | W12–W13 | ☐            |
@@ -29,8 +29,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W03 | [Contractul API și clientul HTTP](w03-api-client.md)            | ✅ Completat |
 | W04 | [Mock-uri MSW](w04-msw-mocks.md)                                | ✅ Completat |
 | W05 | [Layout, navigare, componente de bază](w05-app-shell.md)        | ✅ Completat |
-| W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ⏳ Următorul |
-| W07 | [Harta fermei](w07-farm-map.md)                                 | ☐            |
+| W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ✅ Completat |
+| W07 | [Harta fermei](w07-farm-map.md)                                 | ⏳ Următorul |
 | W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ☐            |
 | W09 | [Grafice](w09-charts.md)                                        | ☐            |
 | W10 | [Import și desen parcele](w10-parcel-import.md)                 | ☐            |
@@ -170,6 +170,33 @@ commit + push, apoi actualizarea acestui fișier.
   `check-bundle-size` și `check-prod-bundle` OK) și `npm run e2e` (5 teste Playwright: smoke +
   sidebar, fermă persistentă între pagini/reload, rute directe, responsive 768/390 fără scroll
   orizontal) trec.
+- **W06:** dependență nouă: `maplibre-gl@^6.23.1` (încărcat leneș, doar în chunk-ul hărții; în
+  build-ul de producție actual nu intră deloc, pentru că `/dev/map` e exclus și încă niciun ecran de
+  producție nu folosește `MapView`). `src/components/map/` conține `MapView` (import dinamic
+  MapLibre, stil de bază configurabil `osm` / `none` / `StyleSpecification` / URL, `fitBounds` pe
+  GeoJSON 4326 sau bbox, `ScaleControl` metric, atribute, `ResizeObserver`, `map.remove()` la
+  unmount și curățare corectă în StrictMode, worker MapLibre v6 încărcat cu `setWorkerUrl` +
+  `maplibre-gl-worker.mjs?url`), `RasterLayer` (sursă raster construită exclusiv din tilejson-ul
+  primit prin `useTileJson`, opacitate prin `setPaintProperty`, `visible` scoate/readaugă stratul),
+  `GeoJsonLayer` (datele 4326 trec direct în MapLibre, fără transformări; `setData` pe același
+  obiect; `paint` și `onClick`), `classPaint` (expresie `match` pe `class_code` cu exact codurile și
+  culorile primite), `useTileJson` (query cu token dev și rezolvare URL față de `VITE_API_URL`) și
+  `getGeoJsonBounds`. `ClassLegend` folosește `useClasses()` și afișează doar clasele vizibile.
+  Pagina internă `/dev/map` (rută inclusă doar când `import.meta.env.DEV` sau
+  `VITE_USE_MOCKS=true`) afișează ortomozaicul și stratul de apă din fixture-uri + conturul
+  parcelelor și legenda; pentru ea există fixture-uri `ortho-tilejson.json`, `water-tilejson.json`
+  și tile-uri PNG mici în `src/mocks/fixtures/tiles/` la z15/x18850/y11844–11845, servite de
+  `src/mocks/handlers/tiles.ts` (marcat `// TODO api-request`, endpoints de tilejson/tile-uri
+  absente din `openapi.json`; `handlers.test.ts` le raportează separat). Am adăugat scriptul
+  `gate:w1` (lint, typecheck, api:check, test, build + verificări bundle/prod, build:mock + toate
+  testele Playwright).
+- **Verificări W06:** `npm run gate:w1` trece: `lint`, `typecheck`, `api:check`, **71 teste în 22
+  fișiere**, `build` (bundle principal ~143 kB gzip, fără MSW și fără MapLibre), `build:mock`
+  (chunk leneș `maplibre-gl` ~273 kB gzip + worker ~507 kB + `DevMapPage`), **6 teste Playwright**
+  (inclusiv `e2e/dev-map.spec.ts`: tile-urile din fixtures se cer la 200, harta e centrată pe
+  lat ~44.551 / lon ~27.101, punctul (27.10, 44.55) se proiectează în canvas, legenda arată
+  `water` + `wet_soil`, zero erori în consolă). Avertismentul Vite despre chunk > 500 kB se referă
+  la chunk-ul leneș MapLibre, exclus din bugetul de bundle principal.
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

@@ -3,6 +3,8 @@ import { AppShellLayout } from '@/app/AppShellLayout';
 import { RootRedirect } from '@/app/RootRedirect';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 
+const includeDevMap = import.meta.env.DEV || import.meta.env.VITE_USE_MOCKS === 'true';
+
 export const routes: RouteObject[] = [
   {
     path: '/login',
@@ -74,6 +76,15 @@ export const routes: RouteObject[] = [
         lazy: () => import('@/features/planner/PlannerPage'),
         errorElement: <RouteErrorBoundary />,
       },
+      ...(includeDevMap
+        ? [
+            {
+              path: 'dev/map',
+              lazy: () => import('@/features/dev-map/DevMapPage'),
+              errorElement: <RouteErrorBoundary />,
+            },
+          ]
+        : []),
       {
         path: '*',
         lazy: () => import('@/features/not-found/NotFoundPage'),

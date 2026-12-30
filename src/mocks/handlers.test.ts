@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { resetMockDb } from './db';
-import { handlers } from './handlers';
+import { coreHandlers, handlers } from './handlers';
+import { tileHandlers } from './handlers/tiles';
 import { resetMockServer, startMockServer, stopMockServer } from './server';
 import { resetMockScenarioSettings, setMockScenarioOverride, setMockSlowDelayMs } from './scenario';
 
@@ -32,31 +33,35 @@ function getHandlerInfo(handler: (typeof handlers)[number]): {
   return (handler as unknown as { info?: { method?: unknown; path?: unknown } }).info ?? {};
 }
 
+function getMissingHandlerPaths(list: readonly (typeof handlers)[number][]): string[] {
+  const missing: string[] = [];
+
+  for (const handler of list) {
+    const info = getHandlerInfo(handler);
+    const method = typeof info.method === 'string' ? info.method.toLowerCase() : null;
+    const normalizedPath = normalizeHandlerPath(info.path);
+
+    if (!method || !normalizedPath || !openapi.paths[normalizedPath]?.[method]) {
+      missing.push(`${String(info.method)} ${normalizedPath ?? String(info.path)}`);
+    }
+  }
+
+  return missing;
+}
+
 describe('handlerele MSW', () => {
   it('fiecare cale și metodă de handler există în openapi.json', () => {
-    const missing: string[] = [];
-
-    for (const handler of handlers) {
-      const info = getHandlerInfo(handler);
-      const method = typeof info.method === 'string' ? info.method.toLowerCase() : null;
-      const normalizedPath = normalizeHandlerPath(info.path);
-
-      if (!method || !normalizedPath || !openapi.paths[normalizedPath]?.[method]) {
-        missing.push(`${String(info.method)} ${String(info.path)}`);
-      }
-    }
-
-    expect(missing).toEqual([]);
+    expect(getMissingHandlerPaths(coreHandlers)).toEqual([]);
   });
 
-  it('nu are handlere TODO api-request în acest pas', () => {
-    const handlerDir = path.resolve(process.cwd(), 'src/mocks/handlers');
-    const files = ['farms.ts', 'flights.ts', 'meta.ts', 'parcels.ts'];
-    const todoHandlers = files.filter((file) =>
-      readFileSync(path.join(handlerDir, file), 'utf8').includes('TODO api-request'),
+  it('raportează separat handlerele marcate TODO api-request', () => {
+    const tilesSource = readFileSync(
+      path.resolve(process.cwd(), 'src/mocks/handlers/tiles.ts'),
+      'utf8',
     );
 
-    expect(todoHandlers).toEqual([]);
+    expect(tilesSource).toContain('TODO api-request');
+    expect(getMissingHandlerPaths(tileHandlers).length).toBeGreaterThan(0);
   });
 });
 
@@ -82,6 +87,23 @@ describe('handlerele MSW prin server', () => {
     expect(response.headers.get('content-type')).toContain('application/json');
     const body = (await response.json()) as unknown[];
     expect(body).toHaveLength(9);
+  });
+
+  it('servește tilejson-ul și tile-urile PNG din fixtures', async () => {
+    const tileJsonResponse = await fetch(
+      'http://api.test/api/v1/dev/orthomosaics/demo/tilejson?layer=ortho',
+    );
+    expect(tileJsonResponse.status).toBe(200);
+    const tileJson = (await tileJsonResponse.json()) as { tiles: string[] };
+    expect(tileJson.tiles).toContain('/api/v1/dev/tiles/ortho/{z}/{x}/{y}.png');
+
+    const tileResponse = await fetch(
+      'http://api.test/api/v1/dev/tiles/ortho/15/18850/11845.png',
+    );
+    expect(tileResponse.status).toBe(200);
+    expect(tileResponse.headers.get('content-type')).toBe('image/png');
+    const bytes = new Uint8Array(await tileResponse.arrayBuffer());
+    expect(bytes.length).toBeGreaterThan(100);
   });
 
   it('filtrează și paginează parcelele', async () => {

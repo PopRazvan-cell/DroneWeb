@@ -26,6 +26,14 @@ export const i18n = {
     confirm: 'Confirmă',
     close: 'Închide',
   },
+  map: {
+    regionLabel: 'Hartă interactivă',
+    loadError: 'Harta nu a putut fi încărcată.',
+    invalidTileJson: 'Răspunsul tilejson nu conține tile-uri valide.',
+    legendLabel: 'Legenda claselor',
+    legendLoading: 'Se încarcă legenda…',
+    legendEmpty: 'Nu există clase vizibile.',
+  },
   errors: {
     boundaryTitle: 'Ceva a mers greșit',
     boundaryDescription: 'Reîncarcă pagina pentru a încerca din nou.',
@@ -92,6 +100,10 @@ export const i18n = {
     notFound: {
       title: 'Pagina nu a fost găsită',
       description: 'Adresa cerută nu există.',
+    },
+    devMap: {
+      title: 'Hartă (test intern)',
+      description: 'Ortomozaic și strat de apă din fixture-uri, pentru testarea componentei de hartă.',
     },
   },
 } as const;

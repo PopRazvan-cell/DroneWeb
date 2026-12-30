@@ -1,0 +1,11 @@
+{
+  "tilejson": "3.0.0",
+  "name": "Ortomozaic demo (fixture MSW)",
+  "tiles": ["/api/v1/dev/tiles/ortho/{z}/{x}/{y}.png"],
+  "minzoom": 15,
+  "maxzoom": 15,
+  "bounds": [27.09228515625, 44.5435052132082, 27.103271484375, 44.55916341529182],
+  "center": [27.101, 44.551, 15],
+  "tileSize": 256,
+  "attribution": "Fixture MSW — ortomozaic demo"
+}

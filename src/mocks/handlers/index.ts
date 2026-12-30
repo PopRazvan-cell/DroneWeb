@@ -2,7 +2,15 @@ import { farmHandlers } from './farms';
 import { flightHandlers } from './flights';
 import { metaHandlers } from './meta';
 import { parcelHandlers } from './parcels';
+import { tileHandlers } from './tiles';
 
-// Handlerele pentru `missions` și tile-uri se adaugă când endpoint-urile lor apar în
-// src/api/openapi.json (sau marcate `// TODO api-request #<n>`, cu issue deschis în agridrone-api).
-export const handlers = [...metaHandlers, ...farmHandlers, ...parcelHandlers, ...flightHandlers];
+export const coreHandlers = [
+  ...metaHandlers,
+  ...farmHandlers,
+  ...parcelHandlers,
+  ...flightHandlers,
+];
+
+// `tileHandlers` sunt marcate `TODO api-request` (endpoint-urile de tilejson/tile-uri
+// nu sunt încă în src/api/openapi.json).
+export const handlers = [...coreHandlers, ...tileHandlers];

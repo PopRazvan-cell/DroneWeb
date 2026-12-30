@@ -36,6 +36,7 @@ Aplicația pornește implicit pe `http://localhost:5173`.
 | `npm run api:check`         | Verifică schema generată și `api-version.txt` (rulează în CI)        |
 | `npm run check:prod-bundle` | Verifică că build-ul de producție nu conține MSW                     |
 | `npm run gate:w0`           | Rulează toate verificările fazei W0 (inclusiv Docker smoke)          |
+| `npm run gate:w1`           | Rulează toate verificările fazei W1 (lint, teste, build, e2e)        |
 
 Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install chromium`.
 
@@ -72,6 +73,12 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   `RouteErrorBoundary` (per rută), `ConfirmDialog`, `Toast`, `FarmSelector`. Toate textele și
   funcțiile de formatare (`formatPct`, `formatArea`, `formatDate` în `Europe/Bucharest`) sunt în
   `src/lib/i18n.ts`.
+- **Hartă:** `MapLibre GL` (încărcat leneș) în `src/components/map/`: `<MapView>` cu `fitBounds`,
+  scală metrică și atribute, `<RasterLayer tilejsonUrl opacity visible>` (sursele se construiesc
+  numai din tilejson-ul primit de la API), `<GeoJsonLayer data paint visible onClick>` (GeoJSON
+  4326 trece direct în MapLibre, fără transformări), `useTileJson`, `classPaint` (culori din
+  `/meta/classes`) și `<ClassLegend>`. Ruta internă `/dev/map` (doar în dev / `build:mock`)
+  afișează ortomozaicul și stratul de apă din fixture-uri pentru testarea componentei.
 - **Login dev:** fără ecran; token-ul vine din `VITE_DEV_TOKEN`; `/login` este stub pentru W19.
 
 ## Docker și deploy local
@@ -123,7 +130,9 @@ docker compose up -d --build
   `openapi.json`, deci nu au handlere.
 - **Fixtures** în `src/mocks/fixtures/` (JSON: 2 ferme, 3 parcele, 3 zboruri, culturi, clase,
   health, capture summary) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
-  `src/mocks/fixtures.test.ts`.
+  `src/mocks/fixtures.test.ts`. Pentru `/dev/map` există și fixture-uri de tilejson + tile-uri PNG
+  mici (`src/mocks/fixtures/tiles/`), servite de `src/mocks/handlers/tiles.ts` (marcat
+  `// TODO api-request`, deoarece endpoint-urile de tilejson/tile-uri nu sunt încă în `openapi.json`).
 
 ## Variabile de mediu
 
