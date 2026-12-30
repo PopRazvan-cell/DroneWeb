@@ -90,7 +90,9 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
 
 Imaginea se construiește în două stagii (`node:22-alpine` → `nginx:alpine`), rulează ca utilizator
 non-root `nginx` pe portul intern `8080` și servește build-ul cu fallback SPA, cache lung pentru
-`/assets/*`, fără cache pentru `index.html`, gzip și headere de securitate.
+`/assets/*`, fără cache pentru `index.html`, gzip și headere de securitate. Fișierele `.mjs`
+(worker-ul MapLibre) sunt mapate explicit la `application/javascript`, ca browserul să accepte
+Worker-ul de tip module.
 
 ```bash
 docker compose up -d --build

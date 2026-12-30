@@ -222,6 +222,17 @@ commit + push, apoi actualizarea acestui fișier.
   parcelă → popup cu „sunflower”, `3,53 ha`, `8,4%`, `23.05.2026`, comutatorul Apă/Goluri schimbă
   culorile și KPI-ul la `1,2%`, butonul „Deschide parcela” navighează la `/parcels/<id>`, zero erori
   în consolă).
+- **Verificare producție (2026-12-30):** pe `https://agridrone.binarysquad.club/` a ajuns build-ul
+  nou (`index-BMjGDEEq.js`, W07): pagina hărții fermei afișează legenda, lista cu valorile reale din
+  API (`gaps_dense 1,05 ha 0,8%`, `gaps_rows 0,59 ha 3,2%`, `water 5,04 ha 8,4%`), popup-ul
+  (cultură `sunflower`, suprafață `5,04 ha`, ultimul zbor `23.05.2026`) și comutatorul
+  Apă/Goluri (valorile devin `13,2%`, `7,5%`, `1,2%`). S-a găsit însă o problemă de deploy:
+  worker-ul MapLibre `.mjs` era servit de nginx cu `Content-Type: application/octet-stream` +
+  `X-Content-Type-Options: nosniff`, iar browserul refuza modulul Worker (`Worker failed to load`),
+  deci harta nu randa straturile. Fix: `nginx.conf` mapează explicit `application/javascript mjs;`
+  (în `http`, lângă `mime.types`), iar `ci/docker-smoke.sh` verifică acum că orice `.mjs` din
+  `/assets/` este servit cu Content-Type JavaScript. Necesită un nou deploy pentru a fi activ în
+  producție.
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

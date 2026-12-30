@@ -93,4 +93,17 @@ else
   echo "Nu am găsit niciun asset JS în index.html; sar peste verificarea de cache." >&2
 fi
 
+# Worker-ul MapLibre (.mjs) trebuie servit cu Content-Type JavaScript, altfel browserul
+# refuză să încarce modulul Worker (vezi W06).
+MJS_PATH="$(docker compose -p "${COMPOSE_PROJECT}" exec -T web sh -c 'ls /usr/share/nginx/html/assets/*.mjs 2>/dev/null | head -n 1' | tr -d '\r' || true)"
+if [ -n "${MJS_PATH}" ]; then
+  MJS_FILE="/assets/$(basename "${MJS_PATH}")"
+  MJS_TYPE="$(header_value "${MJS_FILE}" 'Content-Type')"
+  echo "Content-Type ${MJS_FILE}: ${MJS_TYPE}"
+  if ! printf '%s' "${MJS_TYPE}" | grep -qi 'javascript'; then
+    echo "Worker-ul .mjs trebuie servit ca JavaScript, primit: '${MJS_TYPE}'" >&2
+    exit 1
+  fi
+fi
+
 echo "Docker smoke: OK"
