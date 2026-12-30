@@ -108,7 +108,9 @@ export function MapView({
           return;
         }
 
-        maplibre.setWorkerUrl(maplibreWorkerUrl);
+        // `?v=2` evită cache-ul browserului pentru worker-ul servit anterior cu MIME greșit
+        // (înainte de fixul din nginx.conf: application/javascript mjs).
+        maplibre.setWorkerUrl(`${maplibreWorkerUrl}?v=2`);
 
         createdMap = new maplibre.Map({
           container: containerRef.current,
