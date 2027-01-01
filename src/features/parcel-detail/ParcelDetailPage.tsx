@@ -1,11 +1,14 @@
-import { Alert, Box, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Alert, Box, Button, Group, Stack } from '@mantine/core';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import type { Map as MaplibreMap } from 'maplibre-gl';
 import { Link, useParams } from 'react-router-dom';
+import { useChartTheme } from '@/components/chart';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { Loading } from '@/components/Loading';
 import { PageHeader } from '@/components/PageHeader';
+import { ParcelCharts } from '@/features/charts/ParcelCharts';
+import { useFarmWeather, useParcelStats } from '@/features/charts/useChartData';
 import { i18n } from '@/lib/i18n';
 import { useClasses } from '@/lib/useClasses';
 import { KpiCards } from './KpiCards';
@@ -43,6 +46,9 @@ function ParcelDetailContent({ parcelId }: { parcelId: string | undefined }) {
   const parcelQuery = useParcel(parcelId);
   const timelineQuery = useParcelTimeline(parcelId);
   const classesQuery = useClasses();
+  const statsQuery = useParcelStats(parcelId);
+  const weatherQuery = useFarmWeather(parcelQuery.data?.farm_id);
+  const chartTheme = useChartTheme();
 
   const timelineItems = useMemo(
     () => sortTimelineItems(timelineQuery.data?.items ?? []),
@@ -108,6 +114,8 @@ function ParcelDetailContent({ parcelId }: { parcelId: string | undefined }) {
   const parcel = parcelQuery.data;
   const classes = classesQuery.data;
   const selectedFlightIdForLinks = selectedItem.flight.id;
+  const chartError = statsQuery.error ?? weatherQuery.error ?? null;
+  const chartsPending = statsQuery.isPending || weatherQuery.isPending;
 
   const actions = (
     <Group gap="xs" wrap="wrap">
@@ -181,14 +189,18 @@ function ParcelDetailContent({ parcelId }: { parcelId: string | undefined }) {
           status={selectedItem.analysis_status}
         />
 
-        <Paper p="md" withBorder radius="md" data-testid="parcel-chart-placeholder">
-          <Title order={2} size="h4">
-            {i18n.parcelDetail.chart.title}
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            {i18n.parcelDetail.chart.placeholder}
-          </Text>
-        </Paper>
+        <Box component="section" aria-label={i18n.charts.sectionLabel}>
+          {chartsPending ? <Loading label={i18n.charts.loading} /> : null}
+          {!chartsPending && chartError ? <ErrorState error={chartError} /> : null}
+          {!chartsPending && !chartError && statsQuery.data && weatherQuery.data ? (
+            <ParcelCharts
+              stats={statsQuery.data.items}
+              weather={weatherQuery.data.items}
+              classes={classes}
+              theme={chartTheme}
+            />
+          ) : null}
+        </Box>
       </Stack>
     </Box>
   );

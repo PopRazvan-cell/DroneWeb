@@ -12,6 +12,7 @@ import flightsFixture from './fixtures/flights.json';
 import healthFixture from './fixtures/health.json';
 import parcelsFixture from './fixtures/parcels.json';
 import timelineFixture from './fixtures/parcel-timeline.json';
+import weatherFixture from './fixtures/weather.json';
 
 type JsonObject = Record<string, unknown>;
 
@@ -151,5 +152,24 @@ describe('fixtures MSW', () => {
         }
       }
     }
+  });
+
+  it('leagă vremea W09 de o fermă existentă și are precipitații valide', () => {
+    const farmIds = new Set(farmsFixture.items.map((farm) => farm.id));
+    const weather = weatherFixture as {
+      farm_id: string;
+      items: Array<{ recorded_at: string; rainfall_mm: number }>;
+    };
+
+    expect(farmIds.has(weather.farm_id)).toBe(true);
+    expect(weather.items.length).toBeGreaterThan(0);
+    expect(
+      weather.items.every(
+        (item) =>
+          Number.isFinite(Date.parse(item.recorded_at)) &&
+          Number.isFinite(item.rainfall_mm) &&
+          item.rainfall_mm >= 0,
+      ),
+    ).toBe(true);
   });
 });

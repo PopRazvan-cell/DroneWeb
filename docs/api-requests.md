@@ -92,3 +92,52 @@
 - **Până la livrare:** fixture-ul `src/mocks/fixtures/detections.json`, servit cu
   `Content-Type: application/geo+json` de `TODO api-request` în
   `src/mocks/handlers/parcel-detail.ts`.
+
+## 5. Statistici pe parcelă pentru grafice (W09, H4)
+
+- **Endpoint cerut:** `GET /api/v1/parcels/{parcel_id}/stats?metric=&from=&to=`
+- **Necesar pentru:** W09 — graficul de evoluție în timp (`water_pct` / `gap_pct`) și curba de
+  retragere după ploaie (ore de la ultima ploaie față de `water_pct`, pentru zborurile
+  `post_rain`). `metric`, `from` și `to` sunt opționale; fără ele se întorc toate zborurile și
+  valorile KPI.
+- **Răspuns propus:**
+  ```json
+  {
+    "parcel_id": "uuid",
+    "items": [
+      {
+        "flight_id": "uuid",
+        "recorded_at": "2026-05-23T09:00:00Z",
+        "flight_type": "post_rain",
+        "water_pct": 8.4,
+        "gap_pct": 1.2,
+        "water_area_m2": 2965.2,
+        "water_zones": 5,
+        "veg_cover_pct": 72.3,
+        "weed_pct": 1.5
+      }
+    ]
+  }
+  ```
+  Toate datele sunt în UTC; câmpurile KPI sunt `number | null`, iar web-ul nu calculează arii sau
+  valori derivate.
+- **Până la livrare:** handler-ul `TODO api-request` din `src/mocks/handlers/charts.ts` derivă
+  răspunsul din `src/mocks/fixtures/parcel-timeline.json` (aceleași valori ca W08).
+
+## 6. Vremea fermei pentru precipitații (W09, H4)
+
+- **Endpoint cerut:** `GET /api/v1/farms/{farm_id}/weather?from=&to=`
+- **Necesar pentru:** W09 — barele de precipitații de pe axa secundară a graficului de evoluție și
+  calculul orelor scurse de la ultima ploaie pentru curba de retragere (calcule în UTC, afișare în
+  `Europe/Bucharest`).
+- **Răspuns propus:**
+  ```json
+  {
+    "farm_id": "uuid",
+    "items": [{ "recorded_at": "2026-05-17T09:00:00Z", "rainfall_mm": 22.8 }]
+  }
+  ```
+  `recorded_at` este timestamp UTC, iar `rainfall_mm` este cantitatea căzută între evenimentul
+  respectiv (sau intervalul precedent) și următorul; valorile `> 0` marchează un eveniment de ploaie.
+- **Până la livrare:** fixture-ul `src/mocks/fixtures/weather.json`, servit de `TODO api-request`
+  în `src/mocks/handlers/charts.ts`.

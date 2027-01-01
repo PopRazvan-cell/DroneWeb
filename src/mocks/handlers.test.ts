@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { resetMockDb } from './db';
 import { coreHandlers, handlers } from './handlers';
+import { chartHandlers } from './handlers/charts';
 import { parcelDetailHandlers } from './handlers/parcel-detail';
 import { tileHandlers } from './handlers/tiles';
 import { resetMockServer, startMockServer, stopMockServer } from './server';
@@ -64,11 +65,17 @@ describe('handlerele MSW', () => {
       path.resolve(process.cwd(), 'src/mocks/handlers/parcel-detail.ts'),
       'utf8',
     );
+    const chartsSource = readFileSync(
+      path.resolve(process.cwd(), 'src/mocks/handlers/charts.ts'),
+      'utf8',
+    );
 
     expect(tilesSource).toContain('TODO api-request');
     expect(getMissingHandlerPaths(tileHandlers).length).toBeGreaterThan(0);
     expect(parcelDetailSource).toContain('TODO api-request');
     expect(getMissingHandlerPaths(parcelDetailHandlers).length).toBeGreaterThan(0);
+    expect(chartsSource).toContain('TODO api-request');
+    expect(getMissingHandlerPaths(chartHandlers).length).toBeGreaterThan(0);
   });
 });
 
@@ -220,6 +227,44 @@ describe('handlerele MSW prin server', () => {
     );
     expect(tileResponse.status).toBe(200);
     expect(tileResponse.headers.get('content-type')).toBe('image/png');
+  });
+
+  it('servește statisticile parcelei și vremea fermei din fixtures pentru W09', async () => {
+    const statsResponse = await fetch(
+      'http://api.test/api/v1/parcels/22222222-2222-4222-8222-222222222221/stats',
+    );
+    expect(statsResponse.status).toBe(200);
+    const stats = (await statsResponse.json()) as {
+      items: Array<{
+        flight_id: string;
+        flight_type: string;
+        water_pct: number | null;
+        gap_pct: number | null;
+      }>;
+    };
+    expect(stats.items).toHaveLength(3);
+    expect(stats.items[2]).toMatchObject({
+      flight_id: '33333333-3333-4333-8333-333333333333',
+      flight_type: 'post_rain',
+      water_pct: 8.4,
+      gap_pct: 1.2,
+    });
+
+    const weatherResponse = await fetch(
+      'http://api.test/api/v1/farms/11111111-1111-4111-8111-111111111111/weather',
+    );
+    expect(weatherResponse.status).toBe(200);
+    const weather = (await weatherResponse.json()) as {
+      items: Array<{ recorded_at: string; rainfall_mm: number }>;
+    };
+    expect(weather.items).toHaveLength(3);
+    expect(weather.items.map((item) => item.rainfall_mm)).toEqual([3.4, 22.8, 14.6]);
+
+    const filteredResponse = await fetch(
+      'http://api.test/api/v1/farms/11111111-1111-4111-8111-111111111111/weather?from=2026-05-18T00:00:00Z&to=2026-05-21T00:00:00Z',
+    );
+    const filtered = (await filteredResponse.json()) as { items: unknown[] };
+    expect(filtered.items).toHaveLength(1);
   });
 
   it('filtrează zborurile după parcelă și tip', async () => {

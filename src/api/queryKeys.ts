@@ -6,6 +6,7 @@ export const queryKeys = {
   farms: {
     all: ['farms'] as const,
     list: () => ['farms', 'list'] as const,
+    weather: (farmId: string) => ['farms', 'weather', farmId] as const,
   },
   parcels: {
     all: ['parcels'] as const,
@@ -13,6 +14,7 @@ export const queryKeys = {
     detail: (parcelId: string) => ['parcels', 'detail', parcelId] as const,
     crops: (parcelId: string) => ['parcels', 'crops', parcelId] as const,
     timeline: (parcelId: string) => ['parcels', 'timeline', parcelId] as const,
+    stats: (parcelId: string) => ['parcels', 'stats', parcelId] as const,
   },
   flights: {
     all: ['flights'] as const,

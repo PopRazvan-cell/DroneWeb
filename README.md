@@ -37,6 +37,7 @@ Aplicația pornește implicit pe `http://localhost:5173`.
 | `npm run check:prod-bundle` | Verifică că build-ul de producție nu conține MSW                     |
 | `npm run gate:w0`           | Rulează toate verificările fazei W0 (inclusiv Docker smoke)          |
 | `npm run gate:w1`           | Rulează toate verificările fazei W1 (lint, teste, build, e2e)        |
+| `npm run gate:w2`           | Rulează verificările fazei W2 (aceleași etape ca `gate:w1`)          |
 
 Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install chromium`.
 
@@ -92,10 +93,20 @@ Pentru `npm run e2e`, instalează mai întâi browserul: `npx playwright install
   zborurile, iar selecția actualizează URL-ul (`?flight=<id>&layers=<listă>`) fără a recrea harta —
   link-ul deschide exact aceeași vedere. Cardurile KPI afișează valorile existente și diferența
   față de zborul anterior; un zbor cu ortomozaic dar fără analiză are o stare clară de procesare.
-  Acțiunile „Compară”, „Galerie”, „Export” și „Zbor nou” duc la rutele pașilor W14/W15/W16/W12, iar
-  zona de grafice este rezervată pentru W09. Până la H4, `GET /parcels/{id}/timeline`,
-  `GET /analyses/{id}/detections.geojson` și tilejson-ul sunt cerute în
-  [docs/api-requests.md](docs/api-requests.md) și servite din fixture-uri de MSW.
+  Sub KPI sunt graficele ECharts: **evoluția în timp** (`water_pct` / `gap_pct` + precipitații pe
+  axa secundară) și **curba de retragere după ploaie** (ore UTC de la ultima ploaie față de
+  `water_pct`). Acțiunile „Compară”, „Galerie”, „Export” și „Zbor nou” duc la rutele pașilor
+  W14/W15/W16/W12.
+- **Grafice ECharts (`src/components/chart/`, `src/features/charts/`):** `echarts@6` este încărcat
+  leneș și modular (`echarts/core`, doar `LineChart`, `BarChart`, grid/legend/tooltip, canvas),
+  cu redimensionare automată și `dispose()` la unmount. `<Chart>` oferă tema comună (fonturi,
+  paleta din `/meta/classes`, temă întunecată) și fiecare grafic are titlu, descriere și un tabel de
+  date ascuns vizual pentru cititoarele de ecran. Funcțiile pure `evolutionOptions`,
+  `retreatCurveOptions`, `zoneHistogramOptions` și `parcelComparisonOptions` construiesc opțiunile
+  fără randare; tooltipurile păstrează valorile brute din API. Pe harta fermei, comparația KPI
+  între parcele este un grafic cu bare orizontale; histograma zonelor este pregătită pentru W13.
+  Până la H4, `GET /parcels/{id}/stats` și `GET /farms/{id}/weather` sunt servite din fixture-uri
+  MSW și documentate în [docs/api-requests.md](docs/api-requests.md).
 - **Login dev:** fără ecran; token-ul vine din `VITE_DEV_TOKEN`; `/login` este stub pentru W19.
 
 ## Docker și deploy local
@@ -145,17 +156,18 @@ docker compose up -d --build
   (răspunsuri `500 problem+json`) și `?mock=slow` (întârziere de ~1,2 s, pentru stările de loading).
 - **Handlere tipate** din `src/api/schema.d.ts` în `src/mocks/handlers/` (`meta`, `farms`,
   `parcels`, `flights`); fiecare cale există în `src/api/openapi.json` (test în
-  `src/mocks/handlers.test.ts`). Endpoint-urile `missions`, tile-urile, timeline-ul și detecțiile
-  nu sunt încă în `openapi.json`, deci au handlere separate marcate `TODO api-request`
-  (`tiles.ts` pentru `/dev/map` și `parcel-detail.ts` pentru W08).
+  `src/mocks/handlers.test.ts`). Endpoint-urile `missions`, tile-urile, timeline-ul, detecțiile,
+  statisticile și vremea nu sunt încă în `openapi.json`, deci au handlere separate marcate
+  `TODO api-request` (`tiles.ts` pentru `/dev/map`, `parcel-detail.ts` pentru W08 și `charts.ts`
+  pentru W09).
 - **Fixtures** în `src/mocks/fixtures/` (JSON: 2 ferme, 3 parcele, 3 zboruri, culturi, clase,
-  health, capture summary, `farm-summary.json` pentru KPI pe parcelă, `parcel-timeline.json` și
-  `detections.json` pentru W08) sunt validate contra schemelor de răspuns din OpenAPI cu Ajv în
-  `src/mocks/fixtures.test.ts` unde există schemă (sumarul de fermă, timeline-ul și detecțiile nu
-  au încă schemă în OpenAPI, fiind endpoint-uri `TODO api-request`; testele verifică relațiile
-  dintre ele). Pentru `/dev/map` și W08 există și fixture-uri de tilejson + tile-uri PNG mici
-  (`src/mocks/fixtures/tiles/`), servite de `src/mocks/handlers/tiles.ts` și
-  `src/mocks/handlers/parcel-detail.ts`.
+  health, capture summary, `farm-summary.json` pentru KPI pe parcelă, `parcel-timeline.json`,
+  `detections.json` pentru W08 și `weather.json` pentru W09) sunt validate contra schemelor de
+  răspuns din OpenAPI cu Ajv în `src/mocks/fixtures.test.ts` unde există schemă (sumarul de fermă,
+  timeline-ul, detecțiile și vremea nu au încă schemă în OpenAPI, fiind endpoint-uri
+  `TODO api-request`; testele verifică relațiile dintre ele). Pentru `/dev/map` și W08 există și
+  fixture-uri de tilejson + tile-uri PNG mici (`src/mocks/fixtures/tiles/`), servite de
+  `src/mocks/handlers/tiles.ts` și `src/mocks/handlers/parcel-detail.ts`.
 
 ## Variabile de mediu
 

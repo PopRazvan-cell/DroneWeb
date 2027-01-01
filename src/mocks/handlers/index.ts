@@ -1,3 +1,4 @@
+import { chartHandlers } from './charts';
 import { farmHandlers } from './farms';
 import { flightHandlers } from './flights';
 import { metaHandlers } from './meta';
@@ -12,6 +13,12 @@ export const coreHandlers = [
   ...flightHandlers,
 ];
 
-// `tileHandlers` și `parcelDetailHandlers` sunt marcate `TODO api-request`
-// (endpoint-urile de tilejson/tile-uri, timeline și detecții nu sunt încă în src/api/openapi.json).
-export const handlers = [...coreHandlers, ...tileHandlers, ...parcelDetailHandlers];
+// `tileHandlers`, `parcelDetailHandlers` și `chartHandlers` sunt marcate `TODO api-request`
+// (endpoint-urile de tilejson/tile-uri, timeline/detecții și stats/weather nu sunt încă
+// în src/api/openapi.json).
+export const handlers = [
+  ...coreHandlers,
+  ...tileHandlers,
+  ...parcelDetailHandlers,
+  ...chartHandlers,
+];

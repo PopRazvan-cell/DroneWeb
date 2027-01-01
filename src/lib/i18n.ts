@@ -129,10 +129,6 @@ export const i18n = {
       area: 'Suprafață',
       confidence: 'Încredere',
     },
-    chart: {
-      title: 'Evoluție în timp',
-      placeholder: 'Graficele de evoluție vor fi adăugate în pasul W09.',
-    },
     actions: {
       compare: 'Compară',
       gallery: 'Galerie',
@@ -148,6 +144,62 @@ export const i18n = {
     emptyDescription: 'Nu există zboruri înregistrate pentru această parcelă.',
     invalidTimeline: 'Răspunsul timeline nu este valid.',
     invalidDetections: 'Răspunsul detecțiilor nu este valid.',
+  },
+  charts: {
+    sectionLabel: 'Grafice',
+    loading: 'Se încarcă graficele…',
+    loadError: 'Graficul nu a putut fi încărcat.',
+    missing: '—',
+    invalidStats: 'Răspunsul statisticilor nu este valid.',
+    invalidWeather: 'Răspunsul datelor meteo nu este valid.',
+    evolution: {
+      title: 'Evoluție în timp',
+      description:
+        'Procentul de apă și de goluri pe zboruri, cu precipitațiile pe axa secundară (mm).',
+      tableCaption: 'Date evoluție: apă, goluri și precipitații',
+      waterPct: 'Apă (%)',
+      gapPct: 'Goluri (%)',
+      rainfall: 'Precipitații (mm)',
+      kpiAxis: 'KPI (%)',
+      rainfallAxis: 'Precipitații (mm)',
+      timeColumn: 'Data',
+      waterColumn: 'Apă (%)',
+      gapColumn: 'Goluri (%)',
+      rainfallColumn: 'Precipitații (mm)',
+    },
+    retreat: {
+      title: 'Curba de retragere după ploaie',
+      description:
+        'Procentul de apă în funcție de orele scurse de la ultima ploaie, pentru zborurile post-ploaie.',
+      tableCaption: 'Date curbă de retragere: ore de la ploaie și apă',
+      waterPct: 'Apă (%)',
+      hoursAxis: 'Ore de la ploaie',
+      hoursUnit: 'h',
+      hoursColumn: 'Ore de la ploaie',
+      waterColumn: 'Apă (%)',
+      emptyTitle: 'Nu există zboruri post-ploaie',
+      emptyDescription: 'Curba de retragere apare după zborurile efectuate după ploaie.',
+    },
+    zoneHistogram: {
+      title: 'Distribuția suprafețelor zonelor',
+      description: 'Numărul de zone detectate pe intervale de suprafață.',
+      tableCaption: 'Distribuție zone pe intervale de suprafață',
+      areaAxis: 'Suprafață (m²)',
+      countAxis: 'Număr de zone',
+      areaUnit: 'm²',
+      intervalColumn: 'Interval',
+      unknownClass: 'Clasă',
+    },
+    comparison: {
+      title: 'Comparație parcele',
+      description: 'Valoarea indicatorului selectat pe toate parcelele fermei.',
+      tableCaption: 'Comparație KPI pe parcele',
+      kpiAxis: 'KPI (%)',
+      water: 'Apă (%)',
+      gap: 'Goluri (%)',
+      parcelColumn: 'Parcela',
+      valueColumn: 'KPI (%)',
+    },
   },
   pages: {
     farmMap: {
@@ -219,6 +271,12 @@ function formatNumber(value: number, fractionDigits: number): string {
 
 export function formatPct(value: number, fractionDigits = 1): string {
   return `${formatNumber(value, fractionDigits)}%`;
+}
+
+// Păstrează toate zecimalele primite de la API (fără rotunjire ascunsă), folosit în tooltipuri
+// și în tabelele alternative ale graficelor.
+export function formatRawNumber(value: number): string {
+  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 20 }).format(value);
 }
 
 export function formatSignedNumber(value: number, fractionDigits = 1): string {

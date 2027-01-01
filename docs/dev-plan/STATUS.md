@@ -1,7 +1,7 @@
 # Starea implementării
 
-**Ultima actualizare:** 2026-12-30
-**Pas curent:** **W09 — Grafice** (următorul)
+**Ultima actualizare:** 2027-01-01
+**Pas curent:** **W10 — Import și desen parcele** (următorul)
 
 Se bifează un pas numai după ce criteriile lui de acceptanță sunt îndeplinite. După fiecare pas:
 commit + push, apoi actualizarea acestui fișier.
@@ -12,7 +12,7 @@ commit + push, apoi actualizarea acestui fișier.
 | ---- | ---------------------------------- | ------- | ------------ |
 | W0   | Foundations                        | W01–W02 | ✅ Completat |
 | W1   | App shell & mock layer             | W03–W06 | ✅ Completat |
-| W2   | Maps & parcel dashboard            | W07–W09 | ⏳ În lucru  |
+| W2   | Maps & parcel dashboard            | W07–W09 | ✅ Completat |
 | W3   | Parcel data & mission planner      | W10–W11 | ☐            |
 | W4   | Upload & analyses                  | W12–W13 | ☐            |
 | W5   | Compare, gallery, reports          | W14–W16 | ☐            |
@@ -32,8 +32,8 @@ commit + push, apoi actualizarea acestui fișier.
 | W06 | [Componenta de hartă și legenda](w06-map-base.md)               | ✅ Completat |
 | W07 | [Harta fermei](w07-farm-map.md)                                 | ✅ Completat |
 | W08 | [Detaliul parcelei](w08-parcel-detail.md)                       | ✅ Completat |
-| W09 | [Grafice](w09-charts.md)                                        | ⏳ Următorul |
-| W10 | [Import și desen parcele](w10-parcel-import.md)                 | ☐            |
+| W09 | [Grafice](w09-charts.md)                                        | ✅ Completat |
+| W10 | [Import și desen parcele](w10-parcel-import.md)                 | ⏳ Următorul |
 | W11 | [Planificatorul de misiuni](w11-mission-planner.md)             | ☐            |
 | W12 | [Upload zbor (Uppy + tus)](w12-flight-upload.md)                | ☐            |
 | W13 | [Analize și progres live](w13-analyses-jobs.md)                 | ☐            |
@@ -257,6 +257,34 @@ commit + push, apoi actualizarea acestui fișier.
   stratul de apă randat, popup detecție cu `water`, `1.180,4 m²`, `94%`, KPI identice cu fixture-urile,
   bara de timp schimbă zborul/ortomozaicul/detecțiile fără a recrea harta, comutatorul actualizează
   URL-ul, zero erori în consolă).
+- **W09:** dependență nouă: `echarts@^6.1.0`, încărcat leneș și modular în
+  `src/components/chart/echarts.ts` (`echarts/core` + `LineChart`, `BarChart`, `GridComponent`,
+  `LegendComponent`, `TooltipComponent`, `CanvasRenderer`), deci într-un chunk separat. `<Chart>`
+  (`src/components/chart/Chart.tsx`) inițializează ECharts după importul dinamic, redimensionează
+  cu `ResizeObserver`, aplică tema comună din `chartTheme.ts` (fonturi, paleta din `/meta/classes`,
+  temă deschisă/întunecată prin `useComputedColorScheme`) și apelează `dispose()` la unmount.
+  Fiecare grafic are titlu, descriere vizibilă și tabel de date ascuns vizual (`VisuallyHidden`)
+  pentru cititoarele de ecran; canvas-ul ECharts este `aria-hidden`. Funcțiile pure din
+  `src/features/charts/` construiesc opțiunile și tabelele: `evolutionOptions` (linii
+  `water_pct`/`gap_pct` sortate după timp, `connectNulls: false`, precipitații pe axa Y secundară),
+  `retreatCurveOptions` (ore UTC de la ultima ploaie față de `water_pct`, doar zboruri `post_rain`),
+  `zoneHistogramOptions` (distribuția suprafețelor `area_m2` din detecții, bare stivuite pe clase)
+  și `parcelComparisonOptions` (bare orizontale cu KPI pe toate parcelele fermei). Culorile
+  seriilor și ale barelor vin numai din `/meta/classes`; tooltipurile folosesc `formatRawNumber`
+  (toate zecimalele din API, fără rotunjire ascunsă). Integrare: evoluția + curba de retragere în
+  detaliul parcelei, comparația pe harta fermei; histograma este pregătită pentru W13. Datele vin
+  din `GET /parcels/{id}/stats` și `GET /farms/{id}/weather` (ambele absente încă din
+  `openapi.json`/H4): handlere MSW `TODO api-request` în `src/mocks/handlers/charts.ts`, stats
+  derivate din `parcel-timeline.json`, vremea din `weather.json`; cererile sunt documentate în
+  `docs/api-requests.md`. Am adăugat scriptul `gate:w2` (rulează `gate:w1`).
+- **Verificări W09:** `npm run gate:w2` trece: `lint`, `typecheck`, `api:check`, **119 teste în 34
+  fișiere** (inclusiv `evolution.test.ts`, `retreatCurve.test.ts`, `zoneHistogram.test.ts`,
+  `parcelComparison.test.ts`, `Chart.test.tsx`, `ParcelCharts.test.tsx`), `build` (bundle principal
+  145,00 kB gzip + chunk leneș `echarts` 184,18 kB gzip + MapLibre 272,90 kB gzip + worker; fără
+  MSW), `build:mock` și **9 teste Playwright** (inclusiv `e2e/charts.spec.ts`: canvas ECharts randat
+  pentru evoluție, curbă de retragere și comparația pe fermă, tabelele alternative conțin valorile
+  din fixtures `8,4%`, `10,5%`, `22,8 mm`, `24 h`, `72 h`, iar comutatorul Apă/Goluri actualizează
+  comparația la `13,2% / 7,5% / 1,2%`; zero erori în consolă).
 - **Mediu:** `.nvmrc` fixează Node 22 LTS (conform contractelor); verificările locale au fost rulate
   cu Node 24.22.1 și npm 11, iar în CI se va folosi Node 22.
 - **Aliniere cu API-ul:** pașii web depind de handoff-urile H0–H6 din `agridrone-api`. W05 folosește

@@ -6,6 +6,7 @@ import {
   formatHa,
   formatM2,
   formatPct,
+  formatRawNumber,
   TIME_ZONE,
 } from './i18n';
 
@@ -13,6 +14,12 @@ describe('formatare i18n', () => {
   it('formatează procentele cu virgulă zecimală și o zecimală implicită', () => {
     expect(formatPct(12.345)).toBe('12,3%');
     expect(formatPct(50)).toBe('50,0%');
+  });
+
+  it('păstrează toate zecimalele pentru valorile brute din grafice', () => {
+    expect(formatRawNumber(8.4321)).toBe('8,4321');
+    expect(formatRawNumber(12.345)).toBe('12,345');
+    expect(formatRawNumber(50)).toBe('50');
   });
 
   it('formatează ariile în ha și m²', () => {

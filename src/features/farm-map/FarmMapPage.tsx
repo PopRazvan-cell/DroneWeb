@@ -1,14 +1,17 @@
-import { Box, Button, SegmentedControl } from '@mantine/core';
+import { Box, Button, SegmentedControl, Stack } from '@mantine/core';
 import { useCallback, useMemo, useState } from 'react';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { Map as MaplibreMap, MapGeoJSONFeature } from 'maplibre-gl';
 import { Link, useParams } from 'react-router-dom';
+import { useChartTheme } from '@/components/chart';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { Loading } from '@/components/Loading';
 import { PageHeader } from '@/components/PageHeader';
 import { GeoJsonLayer, MapView, type FitBoundsGeometry, type MapBounds } from '@/components/map';
+import { ParcelComparisonChart } from '@/features/charts/ParcelComparisonChart';
 import { i18n } from '@/lib/i18n';
+import { useClasses } from '@/lib/useClasses';
 import { kpiColor } from './colorScale';
 import { KpiLegend } from './KpiLegend';
 import { ParcelList } from './ParcelList';
@@ -37,6 +40,8 @@ export function FarmMapPage() {
 
 function FarmMapContent({ farmId }: { farmId: string | undefined }) {
   const { items, isPending, error } = useFarmMapData(farmId);
+  const classesQuery = useClasses();
+  const chartTheme = useChartTheme();
   const [metric, setMetric] = useState<FarmKpiMetric>('water');
   const [selectedParcelId, setSelectedParcelId] = useState<string | null>(null);
   const [zoomBounds, setZoomBounds] = useState<FitBoundsGeometry | null>(null);
@@ -159,78 +164,93 @@ function FarmMapContent({ farmId }: { farmId: string | undefined }) {
       ) : null}
 
       {!isPending && !error && items.length > 0 ? (
-        <Box
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 'var(--mantine-spacing-md)',
-            alignItems: 'flex-start',
-          }}
-        >
+        <Stack gap="md">
           <Box
             style={{
-              flex: '1 1 520px',
-              minWidth: 0,
-              position: 'relative',
-              height: 'min(640px, calc(100vh - 220px))',
-              minHeight: 360,
-              overflow: 'hidden',
-              borderRadius: 'var(--mantine-radius-md)',
-              border: '1px solid var(--mantine-color-gray-3)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 'var(--mantine-spacing-md)',
+              alignItems: 'flex-start',
             }}
           >
-            <MapView
-              baseStyle={import.meta.env.VITE_USE_MOCKS === 'true' ? 'none' : 'osm'}
-              fitBounds={zoomBounds ?? initialFitBounds}
-              fitBoundsPadding={40}
-              fitBoundsMaxZoom={18}
-              onLoad={handleMapLoad}
+            <Box
+              style={{
+                flex: '1 1 520px',
+                minWidth: 0,
+                position: 'relative',
+                height: 'min(640px, calc(100vh - 220px))',
+                minHeight: 360,
+                overflow: 'hidden',
+                borderRadius: 'var(--mantine-radius-md)',
+                border: '1px solid var(--mantine-color-gray-3)',
+              }}
             >
-              <GeoJsonLayer
-                id="farm-parcels-fill"
-                data={fillData}
-                onClick={handleParcelClick}
-                paint={{
-                  'fill-color': ['get', 'fill_color'],
-                  'fill-opacity': 0.6,
-                }}
-              />
-              <GeoJsonLayer
-                id="farm-parcels-outline"
-                data={analyzedOutlineData}
-                layerType="line"
-                paint={{ 'line-color': '#ffffff', 'line-width': 2 }}
-              />
-              <GeoJsonLayer
-                id="farm-parcels-outline-no-analysis"
-                data={noAnalysisOutlineData}
-                layerType="line"
-                paint={{
-                  'line-color': '#757575',
-                  'line-width': 2,
-                  'line-dasharray': [2, 2],
-                }}
-              />
-            </MapView>
+              <MapView
+                baseStyle={import.meta.env.VITE_USE_MOCKS === 'true' ? 'none' : 'osm'}
+                fitBounds={zoomBounds ?? initialFitBounds}
+                fitBoundsPadding={40}
+                fitBoundsMaxZoom={18}
+                onLoad={handleMapLoad}
+              >
+                <GeoJsonLayer
+                  id="farm-parcels-fill"
+                  data={fillData}
+                  onClick={handleParcelClick}
+                  paint={{
+                    'fill-color': ['get', 'fill_color'],
+                    'fill-opacity': 0.6,
+                  }}
+                />
+                <GeoJsonLayer
+                  id="farm-parcels-outline"
+                  data={analyzedOutlineData}
+                  layerType="line"
+                  paint={{ 'line-color': '#ffffff', 'line-width': 2 }}
+                />
+                <GeoJsonLayer
+                  id="farm-parcels-outline-no-analysis"
+                  data={noAnalysisOutlineData}
+                  layerType="line"
+                  paint={{
+                    'line-color': '#757575',
+                    'line-width': 2,
+                    'line-dasharray': [2, 2],
+                  }}
+                />
+              </MapView>
 
-            {selectedItem ? (
-              <ParcelPopup item={selectedItem} metric={metric} onClose={handleClosePopup} />
-            ) : null}
+              {selectedItem ? (
+                <ParcelPopup item={selectedItem} metric={metric} onClose={handleClosePopup} />
+              ) : null}
 
-            <Box pos="absolute" bottom={12} right={12} style={{ zIndex: 2 }}>
-              <KpiLegend />
+              <Box pos="absolute" bottom={12} right={12} style={{ zIndex: 2 }}>
+                <KpiLegend />
+              </Box>
+            </Box>
+
+            <Box style={{ flex: '1 1 340px', minWidth: 0 }}>
+              <ParcelList
+                items={items}
+                metric={metric}
+                selectedParcelId={selectedParcelId}
+                onZoom={handleZoomToParcel}
+              />
             </Box>
           </Box>
 
-          <Box style={{ flex: '1 1 340px', minWidth: 0 }}>
-            <ParcelList
-              items={items}
-              metric={metric}
-              selectedParcelId={selectedParcelId}
-              onZoom={handleZoomToParcel}
-            />
+          <Box component="section" aria-label={i18n.charts.sectionLabel}>
+            {classesQuery.isPending ? <Loading label={i18n.charts.loading} /> : null}
+            {classesQuery.isError ? <ErrorState error={classesQuery.error} /> : null}
+            {classesQuery.data ? (
+              <ParcelComparisonChart
+                items={items}
+                metric={metric}
+                classes={classesQuery.data}
+                theme={chartTheme}
+              />
+            ) : null}
           </Box>
-        </Box>
+        </Stack>
       ) : null}
     </Box>
   );
